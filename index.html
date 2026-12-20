@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envio WhatsApp | GB Achados</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{font-size:87.5%}
+:root{--red:#FF1A1A;--red-d:#C70000;--bg:#08080a;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--mut:#8b8e98;--txt:#e9eaee;--wa:#25d366}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);background:radial-gradient(56rem 28rem at 85% -10%,rgba(255,26,26,.12),transparent 60%),var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.15;color:#fff}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
+:focus-visible{outline:.1875rem solid var(--red);outline-offset:2px;border-radius:.375rem}
+svg.i{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap-s{max-width:62rem;margin:0 auto;padding:0 1.125rem}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:.75rem;padding:.75rem 1.125rem;font-weight:600;transition:.18s;white-space:nowrap;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn-red{background:linear-gradient(135deg,#ff2a2a,#c70000);border:0;box-shadow:0 .5rem 1.375rem -.5rem rgba(255,26,26,.7)}.btn-red:hover{filter:brightness(1.08);background:linear-gradient(135deg,#ff2a2a,#c70000)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:.5rem .75rem;font-size:.86rem;border-radius:.625rem}.btn-lg{padding:.9rem 1.5rem;font-size:1.02rem}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c4a);color:#04210f;border:0;box-shadow:0 .625rem 1.5rem -.625rem rgba(37,211,102,.8)}.btn.wa:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.55;cursor:wait}
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.82);backdrop-filter:blur(1rem) saturate(160%);-webkit-backdrop-filter:blur(1rem) saturate(160%);border-bottom:1px solid var(--line)}
+.top .wrap-s{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.625rem;padding-bottom:.625rem}
+.top .logo{height:2.375rem;width:auto}
+.who{display:flex;align-items:center;gap:.625rem;min-width:0}.who span{font-size:.8rem;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14rem}
+.main{padding-top:1.5rem;padding-bottom:3rem}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+.head small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:.25rem}
+.head h1{font-size:clamp(1.4rem,4.5vw,1.9rem);font-weight:800}
+.banner{display:flex;align-items:flex-start;gap:.75rem;padding:.875rem 1rem;margin-bottom:1.125rem;border-radius:1rem;background:var(--card);border:1px solid var(--line);color:#aeb1ba;font-size:.88rem;line-height:1.5}
+.banner .i{color:#ff5252;margin-top:.125rem}.banner b{color:#fff}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:1.25rem;padding:1.125rem}
+/* formulários */
+.f{display:flex;flex-direction:column;gap:.375rem;margin-bottom:.875rem}.f label,.lbl{font-weight:600;font-size:.85rem;color:#c9ccd4}
+.f input,.f select,.f textarea,.an textarea{border:1.5px solid var(--line);border-radius:.625rem;padding:.625rem .75rem;font:inherit;width:100%;background:rgba(255,255,255,.05);color:#fff;color-scheme:dark}
+.f input::placeholder,.f textarea::placeholder,.an textarea::placeholder{color:#6b6e78}
+.f input:focus,.f select:focus,.f textarea:focus,.an textarea:focus{outline:0;border-color:var(--red)}
+.f select option{background:#16161a;color:#fff}
+.f textarea{min-height:6rem;resize:vertical}
+.chk{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.88rem;margin-bottom:.625rem;color:#c9ccd4}.chk input{width:1.125rem;height:1.125rem;accent-color:var(--red);flex:none}
+.err-t{color:#ff6b6b;font-size:.85rem;min-height:1.2em;margin:0 0 .5rem}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:.875rem}
+/* modos */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;padding:.25rem;border-radius:.875rem;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.seg button{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.625rem .75rem;border:0;border-radius:.625rem;background:none;color:#aeb1ba;font-weight:600;font-size:.9rem;transition:.18s}
+.seg button .i{width:1.0625rem;height:1.0625rem}.seg button:hover{color:#fff}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,#ff2a2a,#c70000);color:#fff;box-shadow:0 .5rem 1.25rem -.5rem rgba(255,26,26,.7)}
+.hint{margin:.75rem 0 1rem;font-size:.84rem;line-height:1.5;color:var(--mut)}
+.an{margin:0 0 1rem;padding:.875rem;border-radius:.875rem;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.genbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.625rem}
+.lbl{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mut);margin:0}
+.an textarea{display:block;min-height:9rem;line-height:1.5;resize:vertical;margin:.25rem 0 .625rem}
+.chips{display:flex;flex-wrap:wrap;gap:.375rem}.chip{font-size:.74rem;font-weight:600;padding:.1875rem .625rem;border-radius:6.1875rem;background:rgba(255,255,255,.07);color:#c9ccd4;border:1px solid var(--line)}.chip.dim{color:var(--mut);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.25rem;align-items:start}
+.form input[readonly],.form textarea[readonly]{opacity:.7;cursor:default;background:rgba(255,255,255,.025)}
+.form textarea{min-height:7.5rem}.form textarea.big{min-height:14rem}.form textarea.mid{min-height:4.5rem}
+.side{display:grid;gap:.75rem;position:sticky;top:4.25rem}
+.stage{padding:1rem;border-radius:1rem;background:#0b141a;border:1px solid var(--line);background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:.875rem .875rem}
+.bub{max-width:100%;padding:.375rem;border-radius:.25rem .75rem .75rem .75rem;background:#005c4b;color:#e9edef;font-size:.88rem;line-height:1.45;overflow:hidden;box-shadow:0 .0625rem .1875rem rgba(0,0,0,.4)}
+.bub img{display:block;width:100%;max-height:15rem;object-fit:contain;background:#fff;border-radius:.5rem;margin-bottom:.375rem}
+.bt{padding:.125rem .375rem .25rem;overflow-wrap:anywhere}.bt b{font-weight:700}.ln{color:#53bdeb;text-decoration:underline}.bt em{color:rgba(233,237,239,.5);font-style:normal}
+.acts{display:grid;gap:.5rem}.acts .btn{width:100%}
+.note{margin:0;font-size:.78rem;line-height:1.5;color:var(--mut)}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:1.25rem;background:radial-gradient(43.75rem 26.25rem at 80% 0%,rgba(255,26,26,.22),transparent 60%),radial-gradient(37.5rem 25rem at 0% 100%,rgba(255,26,26,.08),transparent 60%),var(--bg)}
+.login .box{width:100%;max-width:26rem;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(1.5rem) saturate(160%);-webkit-backdrop-filter:blur(1.5rem) saturate(160%);box-shadow:0 2.5rem 5.625rem -1.875rem #000,inset 0 1px 0 rgba(255,255,255,.12);padding:2.25rem 2rem;border-radius:1.5rem}
+.login img{height:3.5rem;margin:0 auto 1.125rem;width:auto}
+.login .lock{width:2.875rem;height:2.875rem;border-radius:.875rem;margin:0 auto .875rem;display:grid;place-items:center;background:rgba(255,26,26,.15);color:#ff4a4a;border:1px solid rgba(255,26,26,.3)}
+.login h2{font-size:1.4rem}.login .lsub{color:var(--mut);margin:.25rem 0 1.375rem;font-size:.9rem}
+.login .f{text-align:left}
+.notice{background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.35);color:#ffd166;border-radius:.75rem;padding:.625rem .75rem;font-size:.84rem;margin-bottom:.875rem;text-align:left}
+.boot{min-height:100vh;display:grid;place-items:center}.boot span{width:2rem;height:2rem;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--red);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* toast / modal */
+#toasts{position:fixed;right:1rem;bottom:1rem;left:1rem;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;pointer-events:none}
+.toast{background:#17171b;color:#fff;padding:.75rem 1rem;border-radius:.75rem;box-shadow:0 .625rem 1.875rem rgba(0,0,0,.5);border-left:.3125rem solid var(--wa);max-width:21.25rem;font-size:.9rem;animation:in .25s}.toast.err{border-color:var(--red)}
+@keyframes in{from{opacity:0;transform:translateY(.5rem)}}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:grid;place-items:center;padding:1rem}
+.modal{background:#141418;border:1px solid var(--line);border-radius:1.25rem;padding:1.5rem;width:100%;max-width:26rem;box-shadow:0 1.5rem 4rem rgba(0,0,0,.6);animation:in .2s}.modal h3{margin-bottom:.625rem;font-size:1.25rem}.modal p{color:#aeb1ba;margin:0}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.side{position:static}.r2{grid-template-columns:1fr}.who span{display:none}}
+@media(max-width:520px){.seg button{font-size:.78rem;padding:.5rem .25rem;gap:.25rem}.seg button .i{display:none}.panel{padding:.875rem}.login .box{padding:1.75rem 1.25rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="boot" aria-label="Carregando"><span></span></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script>
+/* =====================================================================
+   GB ACHADOS — Envio para o grupo do WhatsApp (área privada)
+   Login (Supabase Auth + tabela admins) · gerador de mensagem · abre o WhatsApp
+   ===================================================================== */
+'use strict';
+const CFG = window.GB_CONFIG || {};
+const CONFIGURED = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/SEU_|YOUR_/i.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY) && window.supabase);
+const S = { sb: null, user: null, msg: '' };
+
+/* ---------- utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = n => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(n);
+const slugify = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
+const parsePrice = v => { v = String(v ?? '').trim().replace(/^r\$\s*/i, ''); if (!v) return null; if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.'); const n = parseFloat(v); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
+const isHttps = u => { try { return new URL(u).protocol === 'https:'; } catch { return false; } };
+const I = {
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9.2 8.8c-.4.9-.2 2.2 1.3 3.8 1.6 1.6 3 1.9 3.9 1.5l.8-1-1.7-1-.7.6c-.7-.3-1.4-.9-1.8-1.7l.6-.7-.9-1.8z"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'
+};
+const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n] || ''}</svg>`;
+const toast = (m, t = 'ok', ms = 4200) => { const e = document.createElement('div'); e.className = 'toast ' + (t === 'err' ? 'err' : ''); e.setAttribute('role', t === 'err' ? 'alert' : 'status'); e.textContent = m; $('#toasts').append(e); setTimeout(() => e.remove(), ms); };
+function modal(html) { const b = document.createElement('div'); b.className = 'modal-bg'; b.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`; b.addEventListener('mousedown', e => { if (e.target === b) b.remove(); }); document.body.append(b); const f = $('button', b); f && f.focus(); return b; }
+const ask = (msg, ok = 'Confirmar') => new Promise(res => { const m = modal(`<h3>Confirmação</h3><p>${esc(msg)}</p><div style="display:flex;gap:.625rem;justify-content:flex-end;margin-top:1.125rem"><button class="btn btn-ghost" data-r="0">Cancelar</button><button class="btn btn-red" data-r="1">${esc(ok)}</button></div>`);
+  m.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { m.remove(); res(b.dataset.r === '1'); } }); });
+
+/* ---------- Gerador automático de texto (regras próprias; sem IA e sem chamadas externas) ---------- */
+const WZG = (() => {
+  const nrm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const mk = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const recent = {};   // memória de frases usadas há pouco: evita repetir o mesmo texto em publicações seguidas
+  const pick = (r, g, arr) => { const mem = recent[g] || (recent[g] = []); let pool = arr.filter(x => !mem.includes(x)); if (!pool.length) { mem.length = 0; pool = arr; }
+    const x = pool[Math.floor(r() * pool.length)]; mem.push(x); while (mem.length > Math.min(8, arr.length - 1)) mem.shift(); return x; };
+  const shuffle = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fill = (t, m) => t.replace(/\{(\w+)\}/g, (_, k) => m[k] ?? '');
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const clean = s => String(s || '').replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
+  const SMALL = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'com', 'para', 'em', 'a', 'o', 'um', 'uma', 'por', 'sem', 'na', 'no']);
+  const short = n => { n = clean(n); const L = n.replace(/[^A-Za-zÀ-ÿ]/g, '');
+    if (L.length > 6 && L.replace(/[^A-ZÀ-Þ]/g, '').length / L.length > .6) n = n.toLowerCase().split(' ').map((w, i) => (i && SMALL.has(w)) ? w : cap(w)).join(' ').replace(/\b(usb|led|rgb|fhd|uhd|hd|tws|hdmi|ssd|tv|pc|gg|xl)\b/gi, m => m.toUpperCase()).replace(/\b(\d+)(mah)\b/gi, '$1mAh').replace(/\bwi-?fi\b/gi, 'Wi-Fi');
+    if (n.length > 62) { n = n.slice(0, 62); const i = n.lastIndexOf(' '); n = n.slice(0, i > 30 ? i : 62).replace(/[\s,;:\-–|(]+$/, '') + '…'; } return n; };
+
+  const kindOf = p => { const c = nrm(p.categories?.name), t = nrm(p.name);
+    if (/eletron|tecnolog/.test(c)) return 'eletronicos'; if (/decor/.test(c)) return 'decoracao'; if (/esport/.test(c)) return 'esportes'; if (/roupa|vestu|moda/.test(c)) return 'roupas'; if (/acess/.test(c)) return 'acessorios';
+    if (/fone|bluetooth|carregador|cabo|smartwatch|caixa de som|mouse|teclado|camera|power ?bank|usb|lanterna|headset|fonte/.test(t)) return 'eletronicos';
+    if (/camiseta|camisa|bermuda|calca|jaqueta|moletom|tenis|bota|cueca|meia|short|blusa|casaco|chinelo|sandalia/.test(t)) return 'roupas';
+    if (/relogio|carteira|mochila|oculos|bone|cinto|pulseira|bolsa|colar|anel/.test(t)) return 'acessorios';
+    if (/academia|treino|bola|corrida|bike|bicicleta|halter|fitness|yoga|esteira|luva de/.test(t)) return 'esportes';
+    if (/luminaria|quadro|vaso|tapete|organizador|almofada|prateleira|cortina|decor/.test(t)) return 'decoracao'; return 'outros'; };
+  const KNAME = { eletronicos: 'Eletrônicos', decoracao: 'Decoração', esportes: 'Esportes', roupas: 'Roupas', acessorios: 'Acessórios', outros: 'Outros' };
+
+  const NEED = {
+    eletronicos: ['ganhar praticidade no dia a dia', 'ter mais tecnologia na rotina', 'resolver o essencial sem complicação'],
+    roupas: ['montar um look com conforto', 'renovar o guarda-roupa', 'vestir bem sem gastar demais'],
+    acessorios: ['dar acabamento ao visual', 'levar o essencial com estilo', 'completar o look'],
+    esportes: ['manter o ritmo dos treinos', 'treinar com mais conforto', 'evoluir na atividade física'],
+    decoracao: ['deixar a casa com mais personalidade', 'renovar o ambiente', 'organizar e embelezar o espaço'],
+    outros: ['facilitar a rotina', 'resolver aquele detalhe do dia a dia', 'ter um item útil sempre à mão'] };
+  const EMO = { eletronicos: ['⚡', '🔌', '💡', '🚀', '🔋'], roupas: ['😎', '🔥', '✨', '👀'], acessorios: ['✨', '😎', '👀', '🔥'], esportes: ['💪', '🏋️', '🏃', '⚽', '🔥'], decoracao: ['🏠', '🛋️', '✨', '🪴', '💡'], outros: ['🎯', '✨', '📦', '👀', '🔥'] };
+  const EMK = [[/fone|headset|audio|caixa de som/, '🎧'], [/relogio|smartwatch/, '⌚'], [/camera/, '📷'], [/power ?bank|bateria|carregador/, '🔋'], [/tenis|chinelo|sapatenis|bota/, '👟'], [/camiseta|camisa|polo/, '👕'], [/oculos/, '🕶️'], [/mochila|bolsa/, '🎒'], [/luminaria|\bled\b/, '💡'], [/mouse|teclado|gamer/, '🎮'], [/halter|academia|treino|fitness/, '💪'], [/bola|futebol/, '⚽'], [/perfume|colonia/, '✨'], [/garrafa|copo|squeeze/, '🥤']];
+  const DEALEMO = ['🔥', '💥', '🤑', '🏷️', '⚡'];
+  const HOOK = {
+    any: ['{e} Achado da vez: {n}', '{e} Olha o que a gente garimpou: {n}', '{e} {n} com preço que chama atenção', '{e} Fica a dica: {n}', '{e} Curadoria GB: {n}', '{e} Já pensou em ter {n}?', '{e} Esse aqui merece o seu clique: {n}'],
+    eletronicos: ['{e} Tecnologia sem pesar no bolso: {n}', '{e} Upgrade na rotina: {n}', '{e} Gadget bom é gadget que resolve: {n}'],
+    roupas: ['{e} Visual em dia: {n}', '{e} Estilo e conforto: {n}', '{e} Guarda-roupa agradece: {n}'],
+    acessorios: ['{e} O detalhe que muda o look: {n}', '{e} Pra completar o visual: {n}', '{e} Estilo nos mínimos detalhes: {n}'],
+    esportes: ['{e} Treino pede: {n}', '{e} Pra render mais na atividade: {n}', '{e} Bora treinar com {n}'],
+    decoracao: ['{e} Casa com mais personalidade: {n}', '{e} Dá um up no ambiente: {n}', '{e} Pequeno detalhe, grande efeito: {n}'],
+    outros: ['{e} Achado útil: {n}', '{e} Simples, prático e aprovado pela curadoria: {n}'],
+    deal: ['{e} {d}% OFF em {n}', '{e} Baixou! {n} com {d}% de desconto', '{e} Desconto de verdade: {n} por {c}', '{e} {n} em oferta: {d}% abaixo do preço anterior', '{e} Preço caiu: {n}'],
+    daily: ['🔥 OFERTA DO DIA: {n}', '🔥 Só hoje na vitrine: {n}', '🔥 Oferta do dia chegou: {n}'],
+    featured: ['⭐ Destaque da curadoria: {n}', '⭐ Entre os favoritos da vitrine: {n}'] };
+  const INTRO_L = ['Esse achado entrega {L}, pra {need}.', 'Se a ideia é {need}, vale olhar: {L}.', 'Pensado pra quem quer {need}: {L}.', 'Aqui o destaque é {L}, ideal pra {need}.', '{Lc}: combinação que faz sentido pra {need}.', 'Quer {need}? Esse item traz {L}.'];
+  const INTRO_0 = ['Esse item foi selecionado pra quem quer {need}.', 'Se a ideia é {need}, esse achado entra fácil na lista.', 'Direto da nossa curadoria: um item pensado pra {need}.', 'Praticidade na medida pra quem quer {need}.'];
+  const HB = ['Por que vale a pena:', 'Na prática, você ganha:', 'Benefícios:', 'O que muda no seu dia:'];
+  const HD = ['Diferenciais:', 'Fica de olho nos detalhes:', 'Ficha rápida:', 'O que ele tem de bom:'];
+  const HM = ['Destaques:', 'Olha só:', 'O que chama atenção:', 'Resumindo:'];
+  const CTA = ['👉 Garanta o seu por aqui:', '🛒 Quer aproveitar? Toque no link:', 'Corre ver os detalhes 👇', '👇 Compre pelo link:', 'Gostou? É só clicar e conferir 👇', 'Confira na loja e garanta o seu 👇', '🔗 Veja fotos, avaliações e finalize a compra:', 'Não deixa pra depois 😉', '🛍️ Link da oferta:'];
+  const CTA_D = ['⚡ Aproveite o desconto enquanto está valendo:', '⏳ Esse preço pode mudar a qualquer momento:', '🔥 Pegue o seu com desconto:', '👇 Garanta antes que o preço volte ao normal:'];
+  const NOTE = ['Preços e estoque podem mudar a qualquer momento.', 'Valores sujeitos a alteração pela loja.', 'Confira preço e disponibilidade na loja antes de comprar.'];
+  const FALL = {
+    eletronicos: ['Fácil de usar logo na primeira vez', 'Visual moderno que combina com a rotina', 'Opção prática pra quem não quer complicação', 'Custo-benefício pra quem gosta de tecnologia'],
+    roupas: ['Visual versátil pra várias ocasiões', 'Conforto pra usar o dia inteiro', 'Fácil de combinar com o que você já tem', 'Boa pedida pra renovar o guarda-roupa'],
+    acessorios: ['Detalhe que dá personalidade ao visual', 'Combina com looks casuais e mais arrumados', 'Fácil de levar e de usar no dia a dia', 'Acabamento que valoriza o conjunto'],
+    esportes: ['Pensado pra acompanhar o seu ritmo', 'Praticidade pra levar na mochila de treino', 'Ajuda a manter a constância na atividade', 'Boa opção pra quem gosta de se movimentar'],
+    decoracao: ['Dá outro clima ao ambiente', 'Combina com vários estilos de decoração', 'Fácil de encaixar em qualquer cantinho', 'Detalhe que faz diferença no visual da casa'],
+    outros: ['Resolve o que precisa sem complicação', 'Prático e fácil de usar no dia a dia', 'Boa pedida pra ter sempre à mão', 'Item útil com preço que vale conferir'] };
+  const RULES = [
+    [/bluetooth|sem fio|wireless|\btws\b/, 'conexão sem fio', ['Sem fios, sem enrolação: mais liberdade no dia a dia', 'Conexão sem fio pra usar onde e como quiser', 'Chega de cabo embolado na mochila']],
+    [/cancelamento de ruido|\banc\b/, 'cancelamento de ruído', ['Foco total: o barulho de fora fica pra trás', 'Silêncio na hora que você precisar, no trabalho ou na rua']],
+    [/a prova d.?agua|impermeavel|\bip[x\d]\d?\b|resistente a agua|respingo/, 'resistência à água', ['Aguenta chuva e respingos sem drama', 'Resistência à água pra encarar a rotina pesada', 'Menos preocupação quando o tempo vira']],
+    [/bateria|autonomia|longa duracao|\bmah\b/, 'bateria de longa duração', ['Bateria pensada pra acompanhar o seu ritmo', 'Menos tempo na tomada, mais tempo de uso', 'Autonomia pra você não ficar na mão']],
+    [/usb-?c|type-?c|carregamento rapido|carga rapida|fast ?charg|turbo/, 'carga rápida', ['Recarrega rápido e te devolve pro dia mais cedo', 'Carga ágil pra quem vive sem tempo', 'Praticidade na recarga: pluga e segue o dia']],
+    [/\bled\b|iluminad/, 'iluminação LED', ['Iluminação que valoriza o ambiente e economiza energia', 'Luz na medida certa, no clima que você quiser']],
+    [/algodao/, 'tecido de algodão', ['Toque macio e confortável na pele', 'Algodão que respira e dá conforto o dia inteiro']],
+    [/dry ?fit|secagem rapida|respiravel|ventilad/, 'tecido que respira', ['Seca rápido e não pesa no treino', 'Ventilação que segura o calor']],
+    [/couro/, 'acabamento em couro', ['Acabamento que passa sofisticação', 'Visual elegante que combina com tudo']],
+    [/inox|\baco\b/, 'aço inoxidável', ['Resistente à ferrugem e feito pra durar', 'Material robusto que mantém a cara de novo']],
+    [/ajustavel|regulavel|tamanho unico/, 'ajuste personalizado', ['Ajuste na medida certa pra você', 'Regulagem simples pra encaixar perfeitamente']],
+    [/dobravel|portatil|compacto|\bmini\b/, 'formato portátil', ['Cabe na mochila e vai com você pra qualquer lugar', 'Portátil: leva e guarda sem ocupar espaço']],
+    [/antiderrapante|anti-derrapante|nao escorrega/, 'base antiderrapante', ['Firme no lugar, sem escorregar', 'Aderência que dá segurança no uso']],
+    [/\bkit\b|conjunto|\bcombo\b/, 'kit completo', ['Tudo em um só pedido: já resolve de uma vez', 'Kit pensado pra você não precisar comprar nada separado']],
+    [/smartwatch|relogio inteligente|frequencia cardiaca|monitoramento de sono/, 'monitoramento de saúde', ['Acompanha sono e batimentos direto no pulso', 'Dados de saúde sempre à vista, sem abrir o celular']],
+    [/silicone/, 'silicone macio', ['Silicone flexível e agradável ao toque', 'Material macio que não machuca']],
+    [/\b4k\b|full ?hd|1080p|\buhd\b/, 'imagem em alta definição', ['Imagem nítida que faz diferença nos detalhes', 'Alta definição pra aproveitar cada cena']],
+    [/gamer|\brgb\b/, 'pegada gamer', ['Visual gamer que dá cara de setup montado', 'Iluminação RGB pra deixar o setup com identidade']],
+    [/magnetic/, 'fixação magnética', ['Encaixa com firmeza e solta com facilidade']],
+    [/recarregavel/, 'bateria recarregável', ['Recarregável: compra uma vez e economiza com pilhas']],
+    [/multifunc|multiuso|\b[23] em 1\b/, 'multifunção', ['Faz mais de uma coisa e ocupa menos espaço', 'Versátil: serve pra várias situações']],
+    [/elastano|elastico|stretch/, 'elasticidade', ['Acompanha o movimento sem apertar', 'Elasticidade que dá liberdade pra se mexer']],
+    [/aluminio|titanio|fibra de carbono/, 'material premium', ['Material premium que pesa pouco e aguenta o tranco', 'Construção de alto nível pelo preço']],
+    [/wi-?fi/, 'conexão Wi-Fi', ['Conecta na sua rede e funciona sem complicação']],
+    [/ultraleve|\bleve\b/, 'leveza', ['Leve: você nem sente no uso', 'Peso baixo pra usar por horas sem cansar']],
+    [/reforcad|duravel|resistente a impacto|anti-?queda/, 'construção resistente', ['Construção forte pra aguentar o uso diário', 'Feito pra durar, não só pra aparecer']],
+    [/lavavel|facil de limpar|\blavagem\b/, 'fácil de limpar', ['Limpeza rápida e sem trabalho']],
+    [/\b360\b|giratori/, 'giro 360°', ['Gira 360° pra você ajustar do jeito que quiser']],
+    [/graves|\baudio\b|\bsom\b/, 'som potente', ['Som com presença, dos graves aos agudos', 'Áudio que enche o ambiente']],
+    [/termic|termica/, 'isolamento térmico', ['Mantém a temperatura por mais tempo']],
+    [/organizador|compartiment|gaveta/, 'organização prática', ['Cada coisa no seu lugar, sem bagunça']],
+    [/polarizad|protecao uv|\buv\b/, 'proteção UV', ['Proteção UV pra cuidar dos olhos no sol forte']],
+    [/macio|confortavel|conforto/, 'conforto', ['Conforto de verdade pra usar o dia todo']] ];
+
+  const specs = txt => { const o = [], t = String(txt || ''); let m; const nf = n => Number(n).toLocaleString('pt-BR');
+    if ((m = t.match(/(\d{1,3}(?:[.\s]\d{3})+|\d{3,6})\s?mah/i))) { const n = m[1].replace(/[.\s]/g, ''); o.push({ lbl: `${nf(n)} mAh`, line: `Capacidade: ${nf(n)} mAh` }); }
+    if ((m = t.match(/\b(\d{2,3})\s?w(?:atts?)?\b/i)) && +m[1] >= 10) o.push({ lbl: `${m[1]}W`, line: `Potência de ${m[1]}W` });
+    if ((m = t.match(/bluetooth\s?v?(\d(?:\.\d)?)/i))) o.push({ lbl: `Bluetooth ${m[1]}`, line: `Bluetooth ${m[1]} para conexão estável` });
+    if ((m = t.match(/(\d{1,2}(?:[.,]\d)?)\s?(?:"|”|pol\b|polegadas)/i))) o.push({ lbl: `${m[1]}"`, line: `Tamanho de ${m[1]} polegadas` });
+    if ((m = t.match(/\b(\d{1,4})\s?(gb|tb)\b/i))) o.push({ lbl: `${m[1]}${m[2].toUpperCase()}`, line: `${m[1]}${m[2].toUpperCase()} de capacidade` });
+    if ((m = t.match(/(\d{1,3})\s?(pe[cç]as|pcs|unidades|itens)\b/i)) && +m[1] > 1) o.push({ lbl: `${m[1]} ${m[2].toLowerCase()}`, line: `Vem com ${m[1]} ${m[2].toLowerCase()}` });
+    if ((m = t.match(/\b(\d{1,4}(?:[.,]\d)?)\s?(ml|litros?)\b/i))) o.push({ lbl: `${m[1]} ${m[2].toLowerCase()}`, line: `Capacidade de ${m[1]} ${m[2].toLowerCase()}` });
+    if ((m = t.match(/garantia(?:\s+de)?\s+(\d{1,2})\s?(meses|mes|anos|ano|dias)/i))) o.push({ lbl: `garantia ${m[1]} ${m[2].toLowerCase()}`, line: `Garantia de ${m[1]} ${m[2].toLowerCase()}` });
+    if ((m = t.match(/(\d{2,3})\s?%\s?(algod[aã]o|poli[eé]ster|couro|nylon|viscose)/i))) o.push({ lbl: `${m[1]}% ${m[2].toLowerCase()}`, line: `Composição: ${m[1]}% ${m[2].toLowerCase()}` });
+    return o.slice(0, 4); };
+  const mine = (d, sp = []) => { const seen = new Set(), out = [];
+    String(d || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, ' ').split(/[\n\r•·▪▫●■◆►✔✅☑;|*]+|[.!?]+\s+|\s[-–—]\s/).forEach((x, i) => {
+      x = x.replace(/^[\s\-–—:.,)>]+|[\s.,;:]+$/g, ''); if (x.length < 14 || x.length > 110 || /https?:|www\.|whatsapp|\bchame|telefone|\bpix\b|cupom|frete|estoque|envio|\bsac\b|atendimento/i.test(x)) return;
+      const k = nrm(x); if (seen.has(k) || x === x.toUpperCase() || sp.some(q => k.includes(nrm(q.lbl)) && k.length <= nrm(q.lbl).length + 10)) return; seen.add(k); out.push({ x: cap(x), i, s: (/\d/.test(x) ? 2 : 0) + (RULES.some(r => r[0].test(k)) ? 1 : 0) }); });
+    return out.sort((a, b) => b.s - a.s || a.i - b.i).map(o => o.x); };
+
+  const make = (p, variant = 0, disc, brl) => {
+    const r = mk(hash(`${p.id}|${variant}`)), kind = kindOf(p), n = short(p.name), cur = brl(p.current_price), prev = p.previous_price ? brl(p.previous_price) : '', save = disc ? brl(p.previous_price - p.current_price) : '';
+    const txt = `${p.name} ${p.description || ''}`, nt = nrm(txt), sp = specs(txt), ft = RULES.filter(x => x[0].test(nt));
+    const L = shuffle(r, ft).slice(0, 2).map(x => x[1]).join(' e '), need = pick(r, 'need' + kind, NEED[kind]);
+    let ben = shuffle(r, ft).slice(0, 3).map(x => pick(r, 'b:' + x[1], x[2])); if (!ben.length) ben = shuffle(r, FALL[kind]).slice(0, 3);
+    const dif = [...sp.map(x => x.line), ...mine(p.description, sp).filter(x => !ben.some(b => nrm(b) === nrm(x)))].slice(0, 4);
+    const layout = pick(r, 'layout', ['classic', 'deal', 'story', 'compact']), bul = pick(r, 'bul', ['✅', '✔️', '🔸', '▪️', '👉', '⭐', '🔹']);
+    const li = a => a.map(x => `${bul} ${x}`).join('\n');
+    // título
+    const ek = EMK.find(x => x[0].test(nrm(p.name)))?.[1], e = disc >= 20 && r() < .4 ? pick(r, 'demo', DEALEMO) : (ek && r() < .75 ? ek : pick(r, 'emo' + kind, EMO[kind]));
+    let pool = [...HOOK.any, ...HOOK[kind]]; if (disc) pool = [...pool, ...HOOK.deal, ...HOOK.deal]; if (p.is_featured) pool = [...pool, ...HOOK.featured]; if (p.is_daily_offer) pool = [...HOOK.daily, ...HOOK.daily, ...pool];
+    const title = fill(pick(r, 'hook', pool), { e, n, d: disc, c: cur });
+    // descrição
+    let intro = fill(pick(r, 'intro', L ? INTRO_L : INTRO_0), { L, Lc: cap(L), need });
+    const sb = ben.length ? `${pick(r, 'hb', HB)}\n${li(ben)}` : '', sd = dif.length ? `${pick(r, 'hd', HD)}\n${li(dif)}` : '';
+    let desc;
+    if (layout === 'story') desc = [intro, `${pick(r, 'hm', HM)}\n${li([...ben, ...dif].slice(0, 5))}`].join('\n\n');
+    else if (layout === 'compact') desc = [intro, `${pick(r, 'hm', HM)}\n${li([...ben, ...dif].slice(0, 3))}`].join('\n\n');
+    else desc = [intro, ...(r() < .3 ? [sd, sb] : [sb, sd])].filter(Boolean).join('\n\n');
+    // preço
+    const pe = pick(r, 'pe', ['💰', '💸', '🏷️', '🤑', '💵']);
+    let price;
+    if (disc) price = fill(pick(r, 'pd', ['~De {prev}~ por *{cur}* 🔻 {d}% OFF', '{pe} Era {prev}, agora *{cur}* ({d}% de desconto)', '🏷️ *{cur}* — {d}% OFF! Você economiza {save}', '🔥 De {prev} por apenas *{cur}*\n{pe} Economia de {save} ({d}% OFF)', 'Preço anterior: ~{prev}~\nPreço agora: *{cur}* {pe} (-{d}%)']), { prev, cur, d: disc, save, pe });
+    else price = fill(pick(r, 'pn', ['{pe} Por apenas *{cur}*', '{pe} Sai por *{cur}*', '🏷️ Preço: *{cur}*', '{pe} Leve por *{cur}*']), { cur, pe });
+    const v = p.current_price, tier = disc >= 50 ? 'Desconto de metade do preço ou mais, aproveita!' : disc >= 30 ? 'Desconto forte, desses que valem conferir.' : v < 30 ? 'Preço de bolso, dá pra levar sem dó.' : v < 100 ? 'Cabe fácil no orçamento.' : v < 300 ? 'Ótimo custo-benefício nessa faixa de preço.' : 'Um investimento pensado pra durar.';
+    if (r() < .5) price += '\n' + tier;
+    return { title, desc, price, cta: pick(r, 'cta', disc ? [...CTA_D, ...CTA] : CTA), note: pick(r, 'note', NOTE), order: (layout === 'deal' || layout === 'compact') ? 'tpdcn' : 'tdpcn',
+      layout, chips: [KNAME[kind], ...(disc ? [`${disc}% OFF`, `economia de ${save}`] : []), ...(p.is_daily_offer ? ['oferta do dia'] : []), ...(p.is_featured ? ['destaque'] : []), ...sp.map(x => x.lbl), ...ft.slice(0, 4).map(x => x[1])].slice(0, 9) }; };
+  return { make };
+})();
+
+/* ---------- Modo "Colar mensagem": separa o texto em título, descrição, preço e link ---------- */
+const WZ_LAB = /^[^\p{L}\p{N}]*(titulo|nome|produto|descricao|desc|detalhes|preco|precos|valor|link|url|foto|imagem|chamada|cta|aviso|obs|observacao)\s*[:：]\s*(.*)$/u;
+const WZ_EMO = /[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2460}-\u{27BF}\u{2900}-\u{297F}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu;
+const wzBlank = () => ({ title: '', desc: '', price: '', cta: '', link: '', photo: '', note: '', order: 'tdpcn' });
+function wzSplitMsg(raw, p, dr) {
+  const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const isImg = u => { try { const x = new URL(u); return /\.(?:jpe?g|png|webp|gif|avif)$/i.test(x.pathname) || /(?:susercontent\.com|mlstatic\.com|media-amazon\.com)$/i.test(x.hostname); } catch { return false; } };
+  const PRICE = /r\$\s*\d|\d\s*%\s*(?:off|de desconto|desconto)|\bdesconto de \d|\b\d{1,2}\s*x\s*(?:de\s*)?(?:r\$\s*)?\d|\bem at[eé]\s+\d{1,2}\s*x|\b\d{1,2}\s*x\s+sem juros|\bno pix\b|\b[aà] vista\b/i;
+  const CUT = /\s*(?:\b(?:de|por|apenas|só|so|somente|agora|era)\s+)*r\$\s*\d.*$/i;
+  const CTA = /(?:compre|garanta|aproveite|clique|acesse|link|pegue|corre|peça|peca|confira|veja)\b.{0,60}(?:👇|⬇️|⬇|abaixo|aqui|agora|:|!)\s*$/i;
+  const NOTE = /^[^\p{L}\p{N}]*(?:obs|aviso|atencao|atenção|sujeito|valido|válido|promocao valida|oferta valida|estoque|precos? e estoque|preços? e estoque)/iu;
+  const HYPE = /^(?:oferta|oferton|promo|promocao|achado|achadinho|super|mega|imperdivel|corre|relampago|olha|atencao|bora|aproveite|queima|liquida|black|nova oferta|saiu|cupom)/;
+  let link = '', photo = ''; const rep = [], pos = {}, mark = (k, i) => { if (pos[k] == null) pos[k] = i; };
+  let title = '', titleLab = false; const desc = [], price = [], cta = [], note = []; let lastDescIdx = -2, hypeHold = '';
+  const src = String(raw || '').replace(/\r\n?/g, '\n').split('\n');
+  src.forEach((orig, i) => {
+    let ln = orig.replace(/https?:\/\/[^\s<>"]+/gi, m => { let u = m.replace(/[.,;:!?)\]}>»"'”’*_~]+$/, ''); if (/^http:\/\//i.test(u)) u = 'https://' + u.slice(7); if (isImg(u)) { photo = photo || u; } else if (!link) { link = u; mark('c', i); } return ' '; }).replace(/[ \t]+/g, ' ').trim();
+    if (!ln) { lastDescIdx = -2; if (desc.length && desc[desc.length - 1] !== '') desc.push(''); return; }
+    const f = fold(ln), lab = WZ_LAB.exec(f);
+    if (lab) { const k = lab[1], v = lab[2] ? ln.slice(ln.length - lab[2].length).trim() : '';
+      if (/^(titulo|nome|produto)$/.test(k)) { if (v) { title = v; titleLab = true; mark('t', i); } }
+      else if (/^(descricao|desc|detalhes)$/.test(k)) { if (v) { desc.push(v); mark('d', i); } }
+      else if (/^(preco|precos|valor)$/.test(k)) { if (v) { price.push(v); mark('p', i); } }
+      else if (/^(chamada|cta)$/.test(k)) { if (v) { cta.push(v); mark('c', i); } }
+      else if (/^(aviso|obs|observacao)$/.test(k)) { if (v) { note.push(v); mark('n', i); } }
+      return; }
+    if (!/\p{L}|\d/u.test(ln.replace(WZ_EMO, ''))) return;                                    // só enfeite/emoji
+    if (/^(?:link|url|foto|imagem)\s*:?\s*$/.test(f.replace(WZ_EMO, '').trim())) return;      // rótulo sem conteúdo (o link já foi retirado)
+    if (!title && !titleLab) {                                                                    // 1ª linha de texto vira o título
+      const plain = fold(ln.replace(WZ_EMO, '')).replace(/[^a-z0-9 ]/g, ' ').trim();
+      if (HYPE.test(plain) && ln.length <= 40 && src.slice(i + 1).some(x => /\p{L}/u.test(x.replace(/https?:\/\/\S+/g, '')))) { desc.push(ln); return; }
+      if (CUT.test(ln)) { const t = ln.replace(CUT, '').trim(); const pr = ln.slice(t.length).trim(); if (t.replace(WZ_EMO, '').trim().length >= 3) { title = t; mark('t', i); price.push(pr); mark('p', i); return; } }
+      else if (!PRICE.test(ln) && !CTA.test(ln) && !NOTE.test(ln)) { title = ln; mark('t', i); return; }
+    }
+    if (NOTE.test(ln)) { note.push(ln); mark('n', i); return; }
+    if (PRICE.test(ln)) { price.push(ln); mark('p', i); return; }
+    if (ln.length <= 70 && CTA.test(ln)) { cta.push(ln); mark('c', i); return; }
+    desc.push(ln); mark('d', i);
+  });
+  const clean = s => String(s).replace(/[*_~`]+/g, '').replace(/\s+/g, ' ').trim();
+  const v = wzBlank(p, dr);
+  v.title = clean(title).slice(0, 150);
+  v.desc = desc.join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500);
+  v.price = price.join('\n').slice(0, 300); v.cta = cta.join(' ').slice(0, 150); v.note = note.join(' ').slice(0, 200);
+  if (link) v.link = link; if (photo) v.photo = photo;
+  const keys = ['t', 'd', 'p', 'c', 'n'], seen = keys.filter(k => pos[k] != null).sort((a, b) => pos[a] - pos[b]); v.order = seen.join('') + keys.filter(k => pos[k] == null).join('');
+  rep.push(v.title ? 'Título ✓' : 'Título: não achei'); rep.push(v.desc ? 'Descrição ✓' : 'Descrição: vazia'); rep.push(v.price ? 'Preço ✓' : 'Preço: não achei'); rep.push(link ? 'Link ✓ (da mensagem)' : 'Link: não achei');
+  if (photo) rep.push('Foto ✓ (da mensagem)');
+  return { vals: v, report: rep };
+}
+
+const wzMsg = (v, inc) => { const t = k => String(v[k] || '').trim();
+  const seg = { t: t('title') && `*${t('title')}*`, d: t('desc'), p: t('price'), c: [t('cta'), t('link')].filter(Boolean).join('\n'), n: t('note') && `_${t('note')}_` };
+  const out = String(v.order || 'tdpcn').split('').map(k => seg[k]).filter(Boolean); if (inc && t('photo')) out.push(`📷 ${t('photo')}`); return out.join('\n\n'); };
+const wzFmt = m => esc(m).split(/(https?:\/\/[^\s<]+)/).map((x, i) => i % 2 ? `<span class="wz-ln">${x}</span>` : x.replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(^|[\s(>])_([^_\n]+)_(?=$|[\s).,!?<])/g, '$1<i>$2</i>')).join('').replace(/\n/g, '<br>');
+
+/* ---------- estado da mensagem ---------- */
+const newState = () => ({ mode: 'paste', inc: false, manual: null,
+  auto: { name: '', cat: '', desc: '', price: '', prev: '', ok: false, link: '', photo: '', variant: 0, gen: null, genKey: '' },
+  paste: { text: '', vals: null, report: [] } });
+let W = newState();
+const CATS = [['', 'Detectar pelo nome'], ['Eletrônicos', 'Eletrônicos'], ['Roupas', 'Roupas'], ['Acessórios', 'Acessórios'], ['Esportes', 'Esportes'], ['Decoração', 'Decoração'], ['Outros', 'Outros']];
+
+function autoProduct() {
+  const a = W.auto, cur = parsePrice(a.price), prev = parsePrice(a.prev);
+  if (a.name.trim().length < 3 || !(cur > 0)) return null;
+  const pv = prev > 0 ? prev : null;
+  return { id: slugify(a.name) || 'produto', name: a.name.trim(), description: a.desc.trim(), categories: a.cat ? { name: a.cat } : null,
+    current_price: cur, previous_price: pv, previous_price_verified: !!(a.ok && pv && pv > cur) };
+}
+function autoBase() {
+  const a = W.auto, p = autoProduct();
+  if (!p) { a.gen = null; return { ...wzBlank(), link: a.link, photo: a.photo }; }
+  const disc = p.previous_price_verified ? Math.round((1 - p.current_price / p.previous_price) * 100) : 0;
+  const key = [a.name, a.cat, a.desc, a.price, a.prev, a.ok, a.variant].join('\u0001');
+  if (!a.gen || a.genKey !== key) { a.gen = WZG.make(p, a.variant, disc, brl); a.genKey = key; }
+  return { ...a.gen, link: a.link, photo: a.photo };
+}
+function wzVals() {
+  if (W.mode === 'paste') return W.paste.vals || (W.paste.vals = wzBlank());
+  if (W.mode === 'manual') return W.manual || (W.manual = autoBase());
+  return autoBase();
+}
+function wzValid(v) {
+  if (!String(v.title || '').trim()) return 'Informe o título da mensagem.';
+  if (!isHttps(String(v.link || '').trim())) return 'O link precisa começar com https://';
+  if (String(v.photo || '').trim() && !isHttps(String(v.photo).trim())) return 'O endereço da foto precisa começar com https://';
+  return ''; }
+
+/* ---------- tela de login ---------- */
+function loginView(msg = '') {
+  $$('.modal-bg').forEach(m => m.remove());
+  $('#app').innerHTML = `<div class="login"><form class="box" data-form="login" novalidate><img src="/logo-light.png" alt="GB Achados"><div class="lock">${ic('shield')}</div><h2>Área privada</h2><p class="lsub">Acesso restrito. Entre para enviar mensagens ao grupo.</p>
+  ${CONFIGURED ? '' : '<div class="notice">Configure o <code>config.js</code> com as chaves do Supabase para habilitar o login.</div>'}
+  <div class="f"><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="username" placeholder="voce@email.com" required></div>
+  <div class="f"><label for="pw">Senha</label><input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></div>
+  <p class="err-t" role="alert">${esc(msg)}</p><button class="btn btn-red btn-lg" style="width:100%" ${CONFIGURED ? '' : 'disabled'}>Entrar</button></form></div>`;
+}
+const takeMsg = () => { const m = S.msg; S.msg = ''; return m; };
+
+/* ---------- tela principal ---------- */
+function appView() {
+  const em = S.user?.email || '';
+  $('#app').innerHTML = `<header class="top"><div class="wrap-s"><img class="logo" src="/logo-light.png" alt="GB Achados"><div class="who"><span title="${esc(em)}">${esc(em)}</span><button type="button" class="btn btn-ghost btn-sm" data-act="logout">${ic('out')} Sair</button></div></div></header>
+  <main class="wrap-s main"><div class="head"><div><small>Área privada</small><h1>Mensagem para o grupo do WhatsApp</h1></div><button type="button" class="btn btn-ghost btn-sm" data-act="reset">${ic('trash')} Nova mensagem</button></div>
+  <div class="banner">${ic('info')}<div><b>Envio sempre manual.</b> Monte a mensagem, toque em “Abrir no WhatsApp” e escolha o grupo: o WhatsApp abre com o texto pronto e você confirma o envio por lá. Nada é enviado automaticamente.</div></div>
+  <section class="panel"><div id="wz"></div></section></main>`;
+  wzRender();
+}
+
+function wzBody() {
+  const ed = W.mode !== 'auto', auto = W.mode === 'auto', man = W.mode === 'manual', pst = W.mode === 'paste', v = wzVals(), A = W.auto;
+  const ro = ed ? '' : 'readonly', canFile = !!(navigator.share && navigator.canShare);
+  return `<div class="seg" role="group" aria-label="Modo de preenchimento"><button type="button" data-act="mode" data-m="paste" aria-pressed="${pst}">${ic('send')}<span>Colar mensagem</span></button><button type="button" data-act="mode" data-m="auto" aria-pressed="${auto}">${ic('bolt')}<span>Automático</span></button><button type="button" data-act="mode" data-m="manual" aria-pressed="${man}">${ic('edit')}<span>Manual</span></button></div>
+  <p class="hint">${pst ? 'Escreva ou cole a mensagem do jeito que você quer. O sistema separa título, descrição, preço e link nos campos abaixo, mantendo a sua ordem e as suas palavras. Depois é só ajustar.' : man ? 'Preencha ou edite qualquer campo antes de enviar.' : 'Informe os dados do produto e o texto é gerado automaticamente (título, benefícios, preço e chamada). Quer outra redação? Gere outra versão ou edite no modo Manual.'}</p>
+  ${pst ? `<div class="an"><div class="genbar"><span class="lbl">Sua mensagem</span><button type="button" class="btn btn-sm" data-act="split">${ic('bolt')} Separar mensagem</button></div><textarea id="wzPaste" data-paste aria-label="Sua mensagem" placeholder="Cole aqui. Ex.:&#10;Tênis Revolution 7&#10;Leve e macio, ideal para corrida.&#10;De R$ 449,90 por R$ 299,90&#10;Compre aqui 👇&#10;https://…">${esc(W.paste.text)}</textarea>${W.paste.report.length ? `<div class="chips">${W.paste.report.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : '<p class="note" style="margin:0">Ao colar, ele separa sozinho. Se você digitar, toque em “Separar mensagem”.</p>'}</div>` : ''}
+  ${auto ? `<div class="an"><div class="genbar"><span class="lbl">Dados do produto</span><button type="button" class="btn btn-sm" data-act="regen">↻ Gerar outra versão</button></div>
+    <div class="f"><label for="apN">Nome do produto</label><input id="apN" data-ap="name" value="${esc(A.name)}" maxlength="200" placeholder="Ex.: Fone Bluetooth TWS com cancelamento de ruído"></div>
+    <div class="r2"><div class="f"><label for="apC">Categoria</label><select id="apC" data-ap="cat">${CATS.map(([val, lab]) => `<option value="${esc(val)}" ${A.cat === val ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select></div>
+    <div class="f"><label for="apP">Preço atual (R$)</label><input id="apP" data-ap="price" inputmode="decimal" value="${esc(A.price)}" maxlength="14" placeholder="299,90"></div></div>
+    <div class="r2"><div class="f"><label for="apV">Preço anterior (opcional)</label><input id="apV" data-ap="prev" inputmode="decimal" value="${esc(A.prev)}" maxlength="14" placeholder="449,90"></div>
+    <label class="chk" style="align-self:center;margin:0"><input type="checkbox" data-ap="ok" ${A.ok ? 'checked' : ''}> Preço anterior comprovado (mostra o % de desconto)</label></div>
+    <div class="f"><label for="apD">Descrição e características (opcional)</label><textarea id="apD" data-ap="desc" maxlength="3000" placeholder="Cole aqui a descrição do produto: o sistema aproveita os diferenciais (bateria, potência, material…)">${esc(A.desc)}</textarea></div>
+    <div class="chips" id="wzChips"></div></div>` : ''}
+  <div class="cols"><div class="form">
+    <div class="f"><label for="wzFt">Título</label><input id="wzFt" data-f="title" value="${esc(v.title)}" maxlength="150" ${ro}></div>
+    <div class="f"><label for="wzFd">Descrição, benefícios e diferenciais</label><textarea id="wzFd" class="big" data-f="desc" maxlength="1500" ${ro}>${esc(v.desc)}</textarea></div>
+    <div class="f"><label for="wzFp">Preço e desconto</label><textarea id="wzFp" class="mid" data-f="price" maxlength="300" ${ro}>${esc(v.price)}</textarea></div>
+    <div class="f"><label for="wzFc">Chamada para compra</label><input id="wzFc" data-f="cta" value="${esc(v.cta)}" maxlength="150" ${ro}></div>
+    <div class="f"><label for="wzFl">Link da oferta</label><input id="wzFl" data-f="link" type="url" inputmode="url" value="${esc(v.link)}" maxlength="800" placeholder="https://…"></div>
+    <div class="f"><label for="wzFf">Foto (endereço https, opcional)</label><input id="wzFf" data-f="photo" type="url" inputmode="url" value="${esc(v.photo)}" maxlength="600" placeholder="https://…"></div>
+    <div class="f"><label for="wzFn">Aviso final (opcional)</label><input id="wzFn" data-f="note" value="${esc(v.note)}" maxlength="200" ${ro}></div>
+    ${man ? '<button type="button" class="btn btn-sm" data-act="restore">Restaurar texto automático</button>' : ''}
+  </div><div class="side"><p class="lbl">Pré-visualização</p><div class="stage"><div class="bub" id="wzPrev"></div></div>
+    <label class="chk"><input type="checkbox" data-inc ${W.inc ? 'checked' : ''}> Incluir link da foto na mensagem</label>
+    <div class="acts"><button type="button" class="btn wa" data-act="send">${ic('whatsapp')} Abrir no WhatsApp</button>${canFile ? `<button type="button" class="btn" data-act="sharefile">${ic('image')} Compartilhar com foto</button>` : ''}<button type="button" class="btn" data-act="copy">Copiar mensagem</button></div>
+    <p class="note">O WhatsApp abre com a mensagem pronta; você escolhe o grupo e confirma o envio. Para enviar a foto junto, use “Compartilhar com foto” (celular) ou inclua o link dela.</p></div></div>`;
+}
+function wzChips() {
+  const el = $('#wzChips'); if (!el) return; const c = W.auto.gen?.chips || [];
+  el.innerHTML = c.length ? c.map(x => `<span class="chip">${esc(x)}</span>`).join('') : '<span class="chip dim">Informe o nome e o preço atual para gerar o texto</span>';
+}
+function wzPrev() { const el = $('#wzPrev'); if (!el) return; const v = wzVals(), m = wzMsg(v, W.inc), ph = String(v.photo || '').trim();
+  el.innerHTML = `${isHttps(ph) ? `<img src="${esc(ph)}" alt="Foto da mensagem" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="bt">${m ? wzFmt(m) : '<em>A mensagem aparecerá aqui.</em>'}</div>`; }
+function wzFill() {   // atualiza os campos de saída sem recriar a tela (não perde o foco de quem está digitando)
+  const v = wzVals();
+  $$('[data-f]').forEach(el => { if (el === document.activeElement && !el.readOnly) return; el.value = v[el.dataset.f] ?? ''; });
+  wzChips(); wzPrev(); }
+function wzRender() { const body = $('#wz'); if (!body) return; body.innerHTML = wzBody(); wzChips(); wzPrev(); }
+function wzSplit() {
+  const ta = $('#wzPaste'); if (ta) W.paste.text = ta.value;
+  if (!W.paste.text.trim()) return toast('Cole ou escreva a mensagem primeiro.', 'err');
+  const r = wzSplitMsg(W.paste.text, null, null); W.paste.vals = r.vals; W.paste.report = r.report; wzRender(); toast('Mensagem separada. Confira e ajuste os campos.'); }
+async function wzShareFile(msg, ph) {
+  try { const r = await fetch(ph, { mode: 'cors' }); if (!r.ok) throw 0; const bl = await r.blob(); if (!/^image\//.test(bl.type)) throw 0;
+    const f = new File([bl], 'foto.' + (bl.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'), { type: bl.type });
+    if (!navigator.canShare({ files: [f] })) throw 0; await navigator.share({ files: [f], text: msg });
+  } catch (e) { if (e?.name === 'AbortError') return; toast('Não foi possível anexar a foto. Use “Abrir no WhatsApp” ou inclua o link da foto.', 'err'); } }
+
+/* ---------- eventos ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+  if (a === 'logout') { b.disabled = true; try { await S.sb.auth.signOut(); } catch { } return; }
+  if (a === 'reset') { if (await ask('Apagar tudo e começar uma nova mensagem?', 'Apagar')) { W = newState(); wzRender(); } return; }
+  if (!$('#wz')) return;
+  if (a === 'split') return wzSplit();
+  if (a === 'mode') { const m = ['manual', 'paste'].includes(b.dataset.m) ? b.dataset.m : 'auto'; if (m === 'manual' && !W.manual) W.manual = autoBase(); W.mode = m; return wzRender(); }
+  if (a === 'restore') { W.manual = autoBase(); toast('Texto automático restaurado.'); return wzRender(); }
+  if (a === 'regen') { W.auto.variant++; W.auto.gen = null; toast('Nova versão gerada.'); return wzFill(); }
+  if (['send', 'copy', 'sharefile'].includes(a)) {
+    const v = wzVals(), err = wzValid(v); if (err) return toast(err, 'err'); const msg = wzMsg(v, W.inc);
+    if (encodeURIComponent(msg).length > 7000) return toast('A mensagem ficou longa demais. Encurte a descrição.', 'err');
+    if (a === 'send') { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener'); return toast('Abrindo o WhatsApp… escolha o grupo e confirme o envio por lá.'); }
+    if (a === 'copy') { try { await navigator.clipboard.writeText(msg); toast('Mensagem copiada.'); } catch { toast('Não foi possível copiar. Selecione o texto manualmente.', 'err'); } return; }
+    const ph = String(v.photo || '').trim(); if (!isHttps(ph)) return toast('Informe uma foto (https) para compartilhar com imagem.', 'err');
+    b.disabled = true; try { await wzShareFile(msg, ph); } finally { b.disabled = false; } }
+});
+document.addEventListener('input', e => { const t = e.target; if (!$('#wz')) return;
+  if (t.matches('[data-ap]')) { W.auto[t.dataset.ap] = t.type === 'checkbox' ? t.checked : t.value; return wzFill(); }
+  if (t.matches('[data-inc]')) { W.inc = t.checked; return wzPrev(); }
+  if (t.matches('[data-paste]')) { W.paste.text = t.value; return; }
+  if (t.matches('[data-f]')) {
+    if (W.mode === 'auto') { if (t.dataset.f === 'link' || t.dataset.f === 'photo') W.auto[t.dataset.f] = t.value; }
+    else wzVals()[t.dataset.f] = t.value;
+    wzPrev(); } });
+document.addEventListener('paste', e => { const t = e.target; if (!t.matches?.('[data-paste]')) return; setTimeout(() => { W.paste.text = t.value; wzSplit(); }, 0); });
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-form="login"]'); if (!f) return; e.preventDefault();
+  const fd = new FormData(f), er = $('.err-t', f), b = $('button', f), setErr = m => { er.textContent = m; };
+  const email = String(fd.get('email') || '').trim(), pw = String(fd.get('password') || '');
+  if (!S.sb) return; if (!email || !pw) return setErr('Informe e-mail e senha.');
+  b.disabled = true; setErr('');
+  const { data, error } = await S.sb.auth.signInWithPassword({ email, password: pw });
+  if (error) { b.disabled = false; return setErr('E-mail ou senha incorretos.'); }
+  await enter(data.user, () => { b.disabled = false; });
+});
+
+/* ---------- acesso: só entra quem está na tabela admins ---------- */
+async function enter(user, onDeny) {
+  let ok = false;
+  try { const { data, error } = await S.sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); ok = !error && !!data; } catch { }
+  if (!ok) { S.msg = 'Esta conta não tem acesso a esta área.'; try { await S.sb.auth.signOut(); } catch { } if (S.msg) { const m = takeMsg(); if ($('form[data-form="login"]')) $('.err-t').textContent = m; else loginView(m); } if (onDeny) onDeny(); return; }
+  S.user = user; W = newState(); appView();
+}
+
+/* ---------- inicialização ---------- */
+(async function init() {
+  if (!CONFIGURED) return loginView();
+  S.sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  S.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { S.user = null; W = newState(); loginView(takeMsg()); } });
+  try { const { data } = await S.sb.auth.getSession(); if (data.session?.user) return void (await enter(data.session.user)); } catch (e) { console.error(e); }
+  loginView(takeMsg());
+})();
+
+</script>
+</body>
+</html>
