@@ -260,7 +260,7 @@ function wzBody() {
     <div class="r2"><div class="f"><label for="apP">Preço atual (R$)</label><input id="apP" data-ap="price" inputmode="decimal" value="${esc(A.price)}" maxlength="14" placeholder="299,90"></div>
     <div class="f"><label for="apV">Preço anterior (opcional)</label><input id="apV" data-ap="prev" inputmode="decimal" value="${esc(A.prev)}" maxlength="14" placeholder="449,90"></div></div>
     <label class="chk"><input type="checkbox" data-ap="ok" ${A.ok ? 'checked' : ''}> Preço anterior confirmado (mostra a linha “De…”)</label>
-    <div class="chips" id="wzChips"></div></div>` : ''}
+    <div class="chips" id="wzChips"></div><button type="button" class="btn btn-sm" data-act="preview" style="margin-top:.75rem;width:100%">Ver prévia da mensagem ↓</button></div>` : ''}
   <div class="cols"><div class="form">
     <div class="f"><label for="wzFt">Título</label><input id="wzFt" data-f="title" value="${esc(v.title)}" maxlength="150" ${ro}></div>
     <div class="f"><label for="wzFd">Descrição / abertura</label><textarea id="wzFd" class="big" data-f="desc" maxlength="1500" ${ro}>${esc(v.desc)}</textarea></div>
@@ -305,7 +305,9 @@ document.addEventListener('click', async e => {
   if (a === 'split') return wzSplit();
   if (a === 'mode') { const m = ['manual', 'paste'].includes(b.dataset.m) ? b.dataset.m : 'auto'; if (m === 'manual' && !W.manual) W.manual = autoBase(); W.mode = m; return wzRender(); }
   if (a === 'restore') { W.manual = autoBase(); toast('Texto automático restaurado.'); return wzRender(); }
-  if (a === 'regen') { W.auto.variant++; W.auto.gen = null; toast('Nova versão gerada.'); return wzFill(); }
+  if (a === 'regen') { const A = W.auto; if (A.name.trim().length < 3 || !(parsePrice(A.price) > 0)) return toast('Preencha o nome do produto e o preço atual primeiro.', 'err');
+    A.variant++; A.gen = null; toast('Nova versão gerada. Toque em “Ver prévia” para conferir.'); return wzFill(); }
+  if (a === 'preview') { const el = $('#wzPrev'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (['send', 'copy', 'sharefile'].includes(a)) {
     const v = wzVals(), err = wzValid(v); if (err) return toast(err, 'err'); const msg = wzMsg(v, W.inc);
     if (encodeURIComponent(msg).length > 7000) return toast('A mensagem ficou longa demais. Encurte a descrição.', 'err');
