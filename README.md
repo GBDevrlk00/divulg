@@ -15,7 +15,7 @@ robots.txt     bloqueia buscadores
 1. Você entra com e-mail e senha. **Só entra quem está na tabela `admins`**; qualquer outra conta é desconectada na hora. Antes do login, nada da ferramenta aparece.
 2. Escolha um modo (o mesmo sistema de antes):
    - **Colar mensagem**: cole/escreva o texto do seu jeito; o sistema separa título, descrição, preço, chamada, link e foto, mantendo a sua ordem e as suas palavras.
-   - **Automático**: informe nome, preço (e, se quiser, preço anterior comprovado e descrição); o texto é gerado sozinho. “Gerar outra versão” muda a redação.
+   - **Automático**: informe nome e preço (e, se quiser, o preço anterior confirmado); a mensagem é montada a partir dos **20 modelos prontos** (`mensagens_prontas_ofertas.txt`). “Gerar outra versão” passa para o próximo modelo. Sem preço anterior confirmado, a linha “De…” é apagada, como o próprio arquivo orienta.
    - **Manual**: edite todos os campos.
 3. Confira a pré-visualização (balão do WhatsApp) e use:
    - **Abrir no WhatsApp**: abre com a mensagem pronta; você escolhe o **grupo** e confirma o envio.

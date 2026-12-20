@@ -136,150 +136,17 @@ function modal(html) { const b = document.createElement('div'); b.className = 'm
 const ask = (msg, ok = 'Confirmar') => new Promise(res => { const m = modal(`<h3>Confirmação</h3><p>${esc(msg)}</p><div style="display:flex;gap:.625rem;justify-content:flex-end;margin-top:1.125rem"><button class="btn btn-ghost" data-r="0">Cancelar</button><button class="btn btn-red" data-r="1">${esc(ok)}</button></div>`);
   m.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { m.remove(); res(b.dataset.r === '1'); } }); });
 
-/* ---------- Gerador automático de texto (regras próprias; sem IA e sem chamadas externas) ---------- */
-const WZG = (() => {
-  const nrm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const mk = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const recent = {};   // memória de frases usadas há pouco: evita repetir o mesmo texto em publicações seguidas
-  const pick = (r, g, arr) => { const mem = recent[g] || (recent[g] = []); let pool = arr.filter(x => !mem.includes(x)); if (!pool.length) { mem.length = 0; pool = arr; }
-    const x = pool[Math.floor(r() * pool.length)]; mem.push(x); while (mem.length > Math.min(8, arr.length - 1)) mem.shift(); return x; };
-  const shuffle = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const fill = (t, m) => t.replace(/\{(\w+)\}/g, (_, k) => m[k] ?? '');
-  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const clean = s => String(s || '').replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
-  const SMALL = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'com', 'para', 'em', 'a', 'o', 'um', 'uma', 'por', 'sem', 'na', 'no']);
-  const short = n => { n = clean(n); const L = n.replace(/[^A-Za-zÀ-ÿ]/g, '');
-    if (L.length > 6 && L.replace(/[^A-ZÀ-Þ]/g, '').length / L.length > .6) n = n.toLowerCase().split(' ').map((w, i) => (i && SMALL.has(w)) ? w : cap(w)).join(' ').replace(/\b(usb|led|rgb|fhd|uhd|hd|tws|hdmi|ssd|tv|pc|gg|xl)\b/gi, m => m.toUpperCase()).replace(/\b(\d+)(mah)\b/gi, '$1mAh').replace(/\bwi-?fi\b/gi, 'Wi-Fi');
-    if (n.length > 62) { n = n.slice(0, 62); const i = n.lastIndexOf(' '); n = n.slice(0, i > 30 ? i : 62).replace(/[\s,;:\-–|(]+$/, '') + '…'; } return n; };
+/* ---------- Gerador automático: 20 modelos prontos (arquivo mensagens_prontas_ofertas.txt) ---------- */
+const WZT = [{"h": "🚨 PROMOÇÃO IMPERDÍVEL!","n": "💥","p": ["💸 De ~{PREÇO ANTIGO}~","🔥 Por apenas *{PREÇO ATUAL}*"],"c": "🛒 Link direto:","f": "⚠️ Aproveite antes que o preço mude!"},{"h": "🔥 ACHADINHO DO DIA!","n": "💥","p": ["💰 De ~{PREÇO ANTIGO}~","✅ Por *{PREÇO ATUAL}*"],"c": "🛒 Comprar aqui:","f": "🚀 Corre garantir o seu!"},{"h": "🤑 OLHA ESSA OFERTA!","n": "✨","p": ["❌ De: ~{PREÇO ANTIGO}~","🔥 Agora: *{PREÇO ATUAL}*"],"c": "🛍️ Garanta aqui:","f": "⏳ Oferta por tempo limitado!"},{"h": "🚨 PREÇO BAIXOU!","n": "💥","p": ["💸 Antes: ~{PREÇO ANTIGO}~","😍 Hoje por: *{PREÇO ATUAL}*"],"c": "🛒 Aproveite:","f": "⚠️ Não deixe passar essa oportunidade!"},{"h": "👀 ACHADO QUE VALE A PENA!","n": "💥","p": ["💰 De ~{PREÇO ANTIGO}~","✅ Por apenas *{PREÇO ATUAL}*"],"c": "🔗 Confira a oferta:","f": "🔥 Aproveite enquanto está disponível!"},{"h": "⚡ OFERTA RELÂMPAGO!","n": "💥","p": ["🏷️ De: ~{PREÇO ANTIGO}~","💥 Por: *{PREÇO ATUAL}*"],"c": "🛒 Comprar agora:","f": "🚨 Pode acabar a qualquer momento!"},{"h": "🛍️ SEU PRÓXIMO ACHADINHO!","n": "✨","p": ["💸 De ~{PREÇO ANTIGO}~","🔥 Por *{PREÇO ATUAL}*"],"c": "👇 Veja todos os detalhes:","f": "💥 Corre aproveitar!"},{"h": "🔥 ACHADINHO TOP!","n": "💥","p": ["💰 De ~{PREÇO ANTIGO}~","✅ Por apenas *{PREÇO ATUAL}*"],"c": "🛒 Link para comprar:","f": "⚠️ Garanta o seu antes que acabe!"},{"h": "📢 ATENÇÃO, OFERTA BOA!","n": "💥","p": ["❌ Antes: ~{PREÇO ANTIGO}~","😍 Agora: *{PREÇO ATUAL}*"],"c": "🛍️ Comprar aqui:","f": "🚀 Aproveita essa oportunidade!"},{"h": "💣 DESCONTO ENCONTRADO!","n": "✨","p": ["💸 De: ~{PREÇO ANTIGO}~","🔥 Por: *{PREÇO ATUAL}*"],"c": "🛒 Acesse o link:","f": "⏰ Confira antes que o valor mude!"},{"h": "🚀 CORRE PRA APROVEITAR!","n": "💥","p": ["🏷️ De ~{PREÇO ANTIGO}~","💰 Por *{PREÇO ATUAL}*"],"c": "🛒 Garanta o seu:","f": "⚠️ Estoque e preço podem mudar!"},{"h": "😍 ESSA OFERTA TÁ BOA!","n": "💥","p": ["💸 De ~{PREÇO ANTIGO}~","✅ Por apenas *{PREÇO ATUAL}*"],"c": "🔗 Confira aqui:","f": "🔥 Não perde essa!"},{"h": "🧨 ACHADO DO MOMENTO!","n": "✨","p": ["💰 De ~{PREÇO ANTIGO}~","🔥 Agora por *{PREÇO ATUAL}*"],"c": "🛒 Comprar:","f": "🚨 Aproveite enquanto estiver disponível!"},{"h": "💥 OFERTA PRA NÃO IGNORAR!","n": "","p": ["❌ De ~{PREÇO ANTIGO}~","✅ Por *{PREÇO ATUAL}*"],"c": "🛍️ Acesse e confira:","f": "⚡ Corre aproveitar o desconto!"},{"h": "📦 ACHADINHO LIBERADO!","n": "💥","p": ["💸 Antes: ~{PREÇO ANTIGO}~","🔥 Hoje: *{PREÇO ATUAL}*"],"c": "🛒 Link da oferta:","f": "⏳ Sujeito à disponibilidade de estoque!"},{"h": "🏃‍♂️ CORRE QUE TÁ VALENDO!","n": "💥","p": ["💰 De ~{PREÇO ANTIGO}~","😍 Por *{PREÇO ATUAL}*"],"c": "👇 Comprar agora:","f": "🚨 Não sabemos até quando vai durar!"},{"h": "⭐ DESTAQUE DO DIA!","n": "✨","p": ["🏷️ De: ~{PREÇO ANTIGO}~","🔥 Por: *{PREÇO ATUAL}*"],"c": "🛒 Confira a oferta:","f": "💥 Aproveite essa oportunidade!"},{"h": "🔔 ALERTA DE ACHADINHO!","n": "💥","p": ["💸 De ~{PREÇO ANTIGO}~","✅ Por apenas *{PREÇO ATUAL}*"],"c": "🛍️ Link direto:","f": "⚠️ O preço pode mudar sem aviso!"},{"h": "🤩 OLHA O VALOR DISSO!","n": "","p": ["❌ De ~{PREÇO ANTIGO}~","🔥 Por *{PREÇO ATUAL}*"],"c": "🛒 Quero aproveitar:","f": "🚀 Garanta enquanto a oferta estiver ativa!"},{"h": "🎯 ACHADO PRA APROVEITAR!","n": "💥","p": ["💰 De ~{PREÇO ANTIGO}~","😍 Por apenas *{PREÇO ATUAL}*"],"c": "🔗 Acesse aqui:","f": "⚡ Corre conferir!"}];
 
-  const kindOf = p => { const c = nrm(p.categories?.name), t = nrm(p.name);
-    if (/eletron|tecnolog/.test(c)) return 'eletronicos'; if (/decor/.test(c)) return 'decoracao'; if (/esport/.test(c)) return 'esportes'; if (/roupa|vestu|moda/.test(c)) return 'roupas'; if (/acess/.test(c)) return 'acessorios';
-    if (/fone|bluetooth|carregador|cabo|smartwatch|caixa de som|mouse|teclado|camera|power ?bank|usb|lanterna|headset|fonte/.test(t)) return 'eletronicos';
-    if (/camiseta|camisa|bermuda|calca|jaqueta|moletom|tenis|bota|cueca|meia|short|blusa|casaco|chinelo|sandalia/.test(t)) return 'roupas';
-    if (/relogio|carteira|mochila|oculos|bone|cinto|pulseira|bolsa|colar|anel/.test(t)) return 'acessorios';
-    if (/academia|treino|bola|corrida|bike|bicicleta|halter|fitness|yoga|esteira|luva de/.test(t)) return 'esportes';
-    if (/luminaria|quadro|vaso|tapete|organizador|almofada|prateleira|cortina|decor/.test(t)) return 'decoracao'; return 'outros'; };
-  const KNAME = { eletronicos: 'Eletrônicos', decoracao: 'Decoração', esportes: 'Esportes', roupas: 'Roupas', acessorios: 'Acessórios', outros: 'Outros' };
-
-  const NEED = {
-    eletronicos: ['ganhar praticidade no dia a dia', 'ter mais tecnologia na rotina', 'resolver o essencial sem complicação'],
-    roupas: ['montar um look com conforto', 'renovar o guarda-roupa', 'vestir bem sem gastar demais'],
-    acessorios: ['dar acabamento ao visual', 'levar o essencial com estilo', 'completar o look'],
-    esportes: ['manter o ritmo dos treinos', 'treinar com mais conforto', 'evoluir na atividade física'],
-    decoracao: ['deixar a casa com mais personalidade', 'renovar o ambiente', 'organizar e embelezar o espaço'],
-    outros: ['facilitar a rotina', 'resolver aquele detalhe do dia a dia', 'ter um item útil sempre à mão'] };
-  const EMO = { eletronicos: ['⚡', '🔌', '💡', '🚀', '🔋'], roupas: ['😎', '🔥', '✨', '👀'], acessorios: ['✨', '😎', '👀', '🔥'], esportes: ['💪', '🏋️', '🏃', '⚽', '🔥'], decoracao: ['🏠', '🛋️', '✨', '🪴', '💡'], outros: ['🎯', '✨', '📦', '👀', '🔥'] };
-  const EMK = [[/fone|headset|audio|caixa de som/, '🎧'], [/relogio|smartwatch/, '⌚'], [/camera/, '📷'], [/power ?bank|bateria|carregador/, '🔋'], [/tenis|chinelo|sapatenis|bota/, '👟'], [/camiseta|camisa|polo/, '👕'], [/oculos/, '🕶️'], [/mochila|bolsa/, '🎒'], [/luminaria|\bled\b/, '💡'], [/mouse|teclado|gamer/, '🎮'], [/halter|academia|treino|fitness/, '💪'], [/bola|futebol/, '⚽'], [/perfume|colonia/, '✨'], [/garrafa|copo|squeeze/, '🥤']];
-  const DEALEMO = ['🔥', '💥', '🤑', '🏷️', '⚡'];
-  const HOOK = {
-    any: ['{e} Achado da vez: {n}', '{e} Olha o que a gente garimpou: {n}', '{e} {n} com preço que chama atenção', '{e} Fica a dica: {n}', '{e} Curadoria GB: {n}', '{e} Já pensou em ter {n}?', '{e} Esse aqui merece o seu clique: {n}'],
-    eletronicos: ['{e} Tecnologia sem pesar no bolso: {n}', '{e} Upgrade na rotina: {n}', '{e} Gadget bom é gadget que resolve: {n}'],
-    roupas: ['{e} Visual em dia: {n}', '{e} Estilo e conforto: {n}', '{e} Guarda-roupa agradece: {n}'],
-    acessorios: ['{e} O detalhe que muda o look: {n}', '{e} Pra completar o visual: {n}', '{e} Estilo nos mínimos detalhes: {n}'],
-    esportes: ['{e} Treino pede: {n}', '{e} Pra render mais na atividade: {n}', '{e} Bora treinar com {n}'],
-    decoracao: ['{e} Casa com mais personalidade: {n}', '{e} Dá um up no ambiente: {n}', '{e} Pequeno detalhe, grande efeito: {n}'],
-    outros: ['{e} Achado útil: {n}', '{e} Simples, prático e aprovado pela curadoria: {n}'],
-    deal: ['{e} {d}% OFF em {n}', '{e} Baixou! {n} com {d}% de desconto', '{e} Desconto de verdade: {n} por {c}', '{e} {n} em oferta: {d}% abaixo do preço anterior', '{e} Preço caiu: {n}'],
-    daily: ['🔥 OFERTA DO DIA: {n}', '🔥 Só hoje na vitrine: {n}', '🔥 Oferta do dia chegou: {n}'],
-    featured: ['⭐ Destaque da curadoria: {n}', '⭐ Entre os favoritos da vitrine: {n}'] };
-  const INTRO_L = ['Esse achado entrega {L}, pra {need}.', 'Se a ideia é {need}, vale olhar: {L}.', 'Pensado pra quem quer {need}: {L}.', 'Aqui o destaque é {L}, ideal pra {need}.', '{Lc}: combinação que faz sentido pra {need}.', 'Quer {need}? Esse item traz {L}.'];
-  const INTRO_0 = ['Esse item foi selecionado pra quem quer {need}.', 'Se a ideia é {need}, esse achado entra fácil na lista.', 'Direto da nossa curadoria: um item pensado pra {need}.', 'Praticidade na medida pra quem quer {need}.'];
-  const HB = ['Por que vale a pena:', 'Na prática, você ganha:', 'Benefícios:', 'O que muda no seu dia:'];
-  const HD = ['Diferenciais:', 'Fica de olho nos detalhes:', 'Ficha rápida:', 'O que ele tem de bom:'];
-  const HM = ['Destaques:', 'Olha só:', 'O que chama atenção:', 'Resumindo:'];
-  const CTA = ['👉 Garanta o seu por aqui:', '🛒 Quer aproveitar? Toque no link:', 'Corre ver os detalhes 👇', '👇 Compre pelo link:', 'Gostou? É só clicar e conferir 👇', 'Confira na loja e garanta o seu 👇', '🔗 Veja fotos, avaliações e finalize a compra:', 'Não deixa pra depois 😉', '🛍️ Link da oferta:'];
-  const CTA_D = ['⚡ Aproveite o desconto enquanto está valendo:', '⏳ Esse preço pode mudar a qualquer momento:', '🔥 Pegue o seu com desconto:', '👇 Garanta antes que o preço volte ao normal:'];
-  const NOTE = ['Preços e estoque podem mudar a qualquer momento.', 'Valores sujeitos a alteração pela loja.', 'Confira preço e disponibilidade na loja antes de comprar.'];
-  const FALL = {
-    eletronicos: ['Fácil de usar logo na primeira vez', 'Visual moderno que combina com a rotina', 'Opção prática pra quem não quer complicação', 'Custo-benefício pra quem gosta de tecnologia'],
-    roupas: ['Visual versátil pra várias ocasiões', 'Conforto pra usar o dia inteiro', 'Fácil de combinar com o que você já tem', 'Boa pedida pra renovar o guarda-roupa'],
-    acessorios: ['Detalhe que dá personalidade ao visual', 'Combina com looks casuais e mais arrumados', 'Fácil de levar e de usar no dia a dia', 'Acabamento que valoriza o conjunto'],
-    esportes: ['Pensado pra acompanhar o seu ritmo', 'Praticidade pra levar na mochila de treino', 'Ajuda a manter a constância na atividade', 'Boa opção pra quem gosta de se movimentar'],
-    decoracao: ['Dá outro clima ao ambiente', 'Combina com vários estilos de decoração', 'Fácil de encaixar em qualquer cantinho', 'Detalhe que faz diferença no visual da casa'],
-    outros: ['Resolve o que precisa sem complicação', 'Prático e fácil de usar no dia a dia', 'Boa pedida pra ter sempre à mão', 'Item útil com preço que vale conferir'] };
-  const RULES = [
-    [/bluetooth|sem fio|wireless|\btws\b/, 'conexão sem fio', ['Sem fios, sem enrolação: mais liberdade no dia a dia', 'Conexão sem fio pra usar onde e como quiser', 'Chega de cabo embolado na mochila']],
-    [/cancelamento de ruido|\banc\b/, 'cancelamento de ruído', ['Foco total: o barulho de fora fica pra trás', 'Silêncio na hora que você precisar, no trabalho ou na rua']],
-    [/a prova d.?agua|impermeavel|\bip[x\d]\d?\b|resistente a agua|respingo/, 'resistência à água', ['Aguenta chuva e respingos sem drama', 'Resistência à água pra encarar a rotina pesada', 'Menos preocupação quando o tempo vira']],
-    [/bateria|autonomia|longa duracao|\bmah\b/, 'bateria de longa duração', ['Bateria pensada pra acompanhar o seu ritmo', 'Menos tempo na tomada, mais tempo de uso', 'Autonomia pra você não ficar na mão']],
-    [/usb-?c|type-?c|carregamento rapido|carga rapida|fast ?charg|turbo/, 'carga rápida', ['Recarrega rápido e te devolve pro dia mais cedo', 'Carga ágil pra quem vive sem tempo', 'Praticidade na recarga: pluga e segue o dia']],
-    [/\bled\b|iluminad/, 'iluminação LED', ['Iluminação que valoriza o ambiente e economiza energia', 'Luz na medida certa, no clima que você quiser']],
-    [/algodao/, 'tecido de algodão', ['Toque macio e confortável na pele', 'Algodão que respira e dá conforto o dia inteiro']],
-    [/dry ?fit|secagem rapida|respiravel|ventilad/, 'tecido que respira', ['Seca rápido e não pesa no treino', 'Ventilação que segura o calor']],
-    [/couro/, 'acabamento em couro', ['Acabamento que passa sofisticação', 'Visual elegante que combina com tudo']],
-    [/inox|\baco\b/, 'aço inoxidável', ['Resistente à ferrugem e feito pra durar', 'Material robusto que mantém a cara de novo']],
-    [/ajustavel|regulavel|tamanho unico/, 'ajuste personalizado', ['Ajuste na medida certa pra você', 'Regulagem simples pra encaixar perfeitamente']],
-    [/dobravel|portatil|compacto|\bmini\b/, 'formato portátil', ['Cabe na mochila e vai com você pra qualquer lugar', 'Portátil: leva e guarda sem ocupar espaço']],
-    [/antiderrapante|anti-derrapante|nao escorrega/, 'base antiderrapante', ['Firme no lugar, sem escorregar', 'Aderência que dá segurança no uso']],
-    [/\bkit\b|conjunto|\bcombo\b/, 'kit completo', ['Tudo em um só pedido: já resolve de uma vez', 'Kit pensado pra você não precisar comprar nada separado']],
-    [/smartwatch|relogio inteligente|frequencia cardiaca|monitoramento de sono/, 'monitoramento de saúde', ['Acompanha sono e batimentos direto no pulso', 'Dados de saúde sempre à vista, sem abrir o celular']],
-    [/silicone/, 'silicone macio', ['Silicone flexível e agradável ao toque', 'Material macio que não machuca']],
-    [/\b4k\b|full ?hd|1080p|\buhd\b/, 'imagem em alta definição', ['Imagem nítida que faz diferença nos detalhes', 'Alta definição pra aproveitar cada cena']],
-    [/gamer|\brgb\b/, 'pegada gamer', ['Visual gamer que dá cara de setup montado', 'Iluminação RGB pra deixar o setup com identidade']],
-    [/magnetic/, 'fixação magnética', ['Encaixa com firmeza e solta com facilidade']],
-    [/recarregavel/, 'bateria recarregável', ['Recarregável: compra uma vez e economiza com pilhas']],
-    [/multifunc|multiuso|\b[23] em 1\b/, 'multifunção', ['Faz mais de uma coisa e ocupa menos espaço', 'Versátil: serve pra várias situações']],
-    [/elastano|elastico|stretch/, 'elasticidade', ['Acompanha o movimento sem apertar', 'Elasticidade que dá liberdade pra se mexer']],
-    [/aluminio|titanio|fibra de carbono/, 'material premium', ['Material premium que pesa pouco e aguenta o tranco', 'Construção de alto nível pelo preço']],
-    [/wi-?fi/, 'conexão Wi-Fi', ['Conecta na sua rede e funciona sem complicação']],
-    [/ultraleve|\bleve\b/, 'leveza', ['Leve: você nem sente no uso', 'Peso baixo pra usar por horas sem cansar']],
-    [/reforcad|duravel|resistente a impacto|anti-?queda/, 'construção resistente', ['Construção forte pra aguentar o uso diário', 'Feito pra durar, não só pra aparecer']],
-    [/lavavel|facil de limpar|\blavagem\b/, 'fácil de limpar', ['Limpeza rápida e sem trabalho']],
-    [/\b360\b|giratori/, 'giro 360°', ['Gira 360° pra você ajustar do jeito que quiser']],
-    [/graves|\baudio\b|\bsom\b/, 'som potente', ['Som com presença, dos graves aos agudos', 'Áudio que enche o ambiente']],
-    [/termic|termica/, 'isolamento térmico', ['Mantém a temperatura por mais tempo']],
-    [/organizador|compartiment|gaveta/, 'organização prática', ['Cada coisa no seu lugar, sem bagunça']],
-    [/polarizad|protecao uv|\buv\b/, 'proteção UV', ['Proteção UV pra cuidar dos olhos no sol forte']],
-    [/macio|confortavel|conforto/, 'conforto', ['Conforto de verdade pra usar o dia todo']] ];
-
-  const specs = txt => { const o = [], t = String(txt || ''); let m; const nf = n => Number(n).toLocaleString('pt-BR');
-    if ((m = t.match(/(\d{1,3}(?:[.\s]\d{3})+|\d{3,6})\s?mah/i))) { const n = m[1].replace(/[.\s]/g, ''); o.push({ lbl: `${nf(n)} mAh`, line: `Capacidade: ${nf(n)} mAh` }); }
-    if ((m = t.match(/\b(\d{2,3})\s?w(?:atts?)?\b/i)) && +m[1] >= 10) o.push({ lbl: `${m[1]}W`, line: `Potência de ${m[1]}W` });
-    if ((m = t.match(/bluetooth\s?v?(\d(?:\.\d)?)/i))) o.push({ lbl: `Bluetooth ${m[1]}`, line: `Bluetooth ${m[1]} para conexão estável` });
-    if ((m = t.match(/(\d{1,2}(?:[.,]\d)?)\s?(?:"|”|pol\b|polegadas)/i))) o.push({ lbl: `${m[1]}"`, line: `Tamanho de ${m[1]} polegadas` });
-    if ((m = t.match(/\b(\d{1,4})\s?(gb|tb)\b/i))) o.push({ lbl: `${m[1]}${m[2].toUpperCase()}`, line: `${m[1]}${m[2].toUpperCase()} de capacidade` });
-    if ((m = t.match(/(\d{1,3})\s?(pe[cç]as|pcs|unidades|itens)\b/i)) && +m[1] > 1) o.push({ lbl: `${m[1]} ${m[2].toLowerCase()}`, line: `Vem com ${m[1]} ${m[2].toLowerCase()}` });
-    if ((m = t.match(/\b(\d{1,4}(?:[.,]\d)?)\s?(ml|litros?)\b/i))) o.push({ lbl: `${m[1]} ${m[2].toLowerCase()}`, line: `Capacidade de ${m[1]} ${m[2].toLowerCase()}` });
-    if ((m = t.match(/garantia(?:\s+de)?\s+(\d{1,2})\s?(meses|mes|anos|ano|dias)/i))) o.push({ lbl: `garantia ${m[1]} ${m[2].toLowerCase()}`, line: `Garantia de ${m[1]} ${m[2].toLowerCase()}` });
-    if ((m = t.match(/(\d{2,3})\s?%\s?(algod[aã]o|poli[eé]ster|couro|nylon|viscose)/i))) o.push({ lbl: `${m[1]}% ${m[2].toLowerCase()}`, line: `Composição: ${m[1]}% ${m[2].toLowerCase()}` });
-    return o.slice(0, 4); };
-  const mine = (d, sp = []) => { const seen = new Set(), out = [];
-    String(d || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, ' ').split(/[\n\r•·▪▫●■◆►✔✅☑;|*]+|[.!?]+\s+|\s[-–—]\s/).forEach((x, i) => {
-      x = x.replace(/^[\s\-–—:.,)>]+|[\s.,;:]+$/g, ''); if (x.length < 14 || x.length > 110 || /https?:|www\.|whatsapp|\bchame|telefone|\bpix\b|cupom|frete|estoque|envio|\bsac\b|atendimento/i.test(x)) return;
-      const k = nrm(x); if (seen.has(k) || x === x.toUpperCase() || sp.some(q => k.includes(nrm(q.lbl)) && k.length <= nrm(q.lbl).length + 10)) return; seen.add(k); out.push({ x: cap(x), i, s: (/\d/.test(x) ? 2 : 0) + (RULES.some(r => r[0].test(k)) ? 1 : 0) }); });
-    return out.sort((a, b) => b.s - a.s || a.i - b.i).map(o => o.x); };
-
-  const make = (p, variant = 0, disc, brl) => {
-    const r = mk(hash(`${p.id}|${variant}`)), kind = kindOf(p), n = short(p.name), cur = brl(p.current_price), prev = p.previous_price ? brl(p.previous_price) : '', save = disc ? brl(p.previous_price - p.current_price) : '';
-    const txt = `${p.name} ${p.description || ''}`, nt = nrm(txt), sp = specs(txt), ft = RULES.filter(x => x[0].test(nt));
-    const L = shuffle(r, ft).slice(0, 2).map(x => x[1]).join(' e '), need = pick(r, 'need' + kind, NEED[kind]);
-    let ben = shuffle(r, ft).slice(0, 3).map(x => pick(r, 'b:' + x[1], x[2])); if (!ben.length) ben = shuffle(r, FALL[kind]).slice(0, 3);
-    const dif = [...sp.map(x => x.line), ...mine(p.description, sp).filter(x => !ben.some(b => nrm(b) === nrm(x)))].slice(0, 4);
-    const layout = pick(r, 'layout', ['classic', 'deal', 'story', 'compact']), bul = pick(r, 'bul', ['✅', '✔️', '🔸', '▪️', '👉', '⭐', '🔹']);
-    const li = a => a.map(x => `${bul} ${x}`).join('\n');
-    // título
-    const ek = EMK.find(x => x[0].test(nrm(p.name)))?.[1], e = disc >= 20 && r() < .4 ? pick(r, 'demo', DEALEMO) : (ek && r() < .75 ? ek : pick(r, 'emo' + kind, EMO[kind]));
-    let pool = [...HOOK.any, ...HOOK[kind]]; if (disc) pool = [...pool, ...HOOK.deal, ...HOOK.deal]; if (p.is_featured) pool = [...pool, ...HOOK.featured]; if (p.is_daily_offer) pool = [...HOOK.daily, ...HOOK.daily, ...pool];
-    const title = fill(pick(r, 'hook', pool), { e, n, d: disc, c: cur });
-    // descrição
-    let intro = fill(pick(r, 'intro', L ? INTRO_L : INTRO_0), { L, Lc: cap(L), need });
-    const sb = ben.length ? `${pick(r, 'hb', HB)}\n${li(ben)}` : '', sd = dif.length ? `${pick(r, 'hd', HD)}\n${li(dif)}` : '';
-    let desc;
-    if (layout === 'story') desc = [intro, `${pick(r, 'hm', HM)}\n${li([...ben, ...dif].slice(0, 5))}`].join('\n\n');
-    else if (layout === 'compact') desc = [intro, `${pick(r, 'hm', HM)}\n${li([...ben, ...dif].slice(0, 3))}`].join('\n\n');
-    else desc = [intro, ...(r() < .3 ? [sd, sb] : [sb, sd])].filter(Boolean).join('\n\n');
-    // preço
-    const pe = pick(r, 'pe', ['💰', '💸', '🏷️', '🤑', '💵']);
-    let price;
-    if (disc) price = fill(pick(r, 'pd', ['~De {prev}~ por *{cur}* 🔻 {d}% OFF', '{pe} Era {prev}, agora *{cur}* ({d}% de desconto)', '🏷️ *{cur}* — {d}% OFF! Você economiza {save}', '🔥 De {prev} por apenas *{cur}*\n{pe} Economia de {save} ({d}% OFF)', 'Preço anterior: ~{prev}~\nPreço agora: *{cur}* {pe} (-{d}%)']), { prev, cur, d: disc, save, pe });
-    else price = fill(pick(r, 'pn', ['{pe} Por apenas *{cur}*', '{pe} Sai por *{cur}*', '🏷️ Preço: *{cur}*', '{pe} Leve por *{cur}*']), { cur, pe });
-    const v = p.current_price, tier = disc >= 50 ? 'Desconto de metade do preço ou mais, aproveita!' : disc >= 30 ? 'Desconto forte, desses que valem conferir.' : v < 30 ? 'Preço de bolso, dá pra levar sem dó.' : v < 100 ? 'Cabe fácil no orçamento.' : v < 300 ? 'Ótimo custo-benefício nessa faixa de preço.' : 'Um investimento pensado pra durar.';
-    if (r() < .5) price += '\n' + tier;
-    return { title, desc, price, cta: pick(r, 'cta', disc ? [...CTA_D, ...CTA] : CTA), note: pick(r, 'note', NOTE), order: (layout === 'deal' || layout === 'compact') ? 'tpdcn' : 'tdpcn',
-      layout, chips: [KNAME[kind], ...(disc ? [`${disc}% OFF`, `economia de ${save}`] : []), ...(p.is_daily_offer ? ['oferta do dia'] : []), ...(p.is_featured ? ['destaque'] : []), ...sp.map(x => x.lbl), ...ft.slice(0, 4).map(x => x[1])].slice(0, 9) }; };
-  return { make };
-})();
+const wzHash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+/* Preenche o modelo: {NOME DO PRODUTO}, {PREÇO ANTIGO}, {PREÇO ATUAL}. Sem preço anterior confirmado, a linha "De..." é apagada. */
+function wzGen(name, cur, prev, variant) {
+  const i = (wzHash(name) + variant) % WZT.length, t = WZT[i], nm = String(name).replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
+  const lines = t.p.filter(l => prev || !l.includes('{PREÇO ANTIGO}')).map(l => l.replace('{PREÇO ANTIGO}', prev ? brl(prev) : '').replace('{PREÇO ATUAL}', brl(cur)));
+  return { desc: t.h, title: (t.n ? t.n + ' ' : '') + nm, price: lines.join('\n'), cta: t.c, note: t.f, order: 'dtpcn', plain: true,
+    chips: ['Modelo ' + String(i + 1).padStart(2, '0') + ' de ' + WZT.length, prev ? 'com preço anterior' : 'sem preço anterior'] };
+}
 
 /* ---------- Modo "Colar mensagem": separa o texto em título, descrição, preço e link ---------- */
 const WZ_LAB = /^[^\p{L}\p{N}]*(titulo|nome|produto|descricao|desc|detalhes|preco|precos|valor|link|url|foto|imagem|chamada|cta|aviso|obs|observacao)\s*[:：]\s*(.*)$/u;
@@ -333,30 +200,21 @@ function wzSplitMsg(raw, p, dr) {
 }
 
 const wzMsg = (v, inc) => { const t = k => String(v[k] || '').trim();
-  const seg = { t: t('title') && `*${t('title')}*`, d: t('desc'), p: t('price'), c: [t('cta'), t('link')].filter(Boolean).join('\n'), n: t('note') && `_${t('note')}_` };
+  const seg = { t: t('title') && `*${t('title')}*`, d: t('desc'), p: t('price'), c: [t('cta'), t('link')].filter(Boolean).join('\n'), n: t('note') && (v.plain ? t('note') : `_${t('note')}_`) };
   const out = String(v.order || 'tdpcn').split('').map(k => seg[k]).filter(Boolean); if (inc && t('photo')) out.push(`📷 ${t('photo')}`); return out.join('\n\n'); };
 const wzFmt = m => esc(m).split(/(https?:\/\/[^\s<]+)/).map((x, i) => i % 2 ? `<span class="wz-ln">${x}</span>` : x.replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/~([^~\n]+)~/g, '<s>$1</s>').replace(/(^|[\s(>])_([^_\n]+)_(?=$|[\s).,!?<])/g, '$1<i>$2</i>')).join('').replace(/\n/g, '<br>');
 
 /* ---------- estado da mensagem ---------- */
 const newState = () => ({ mode: 'paste', inc: false, manual: null,
-  auto: { name: '', cat: '', desc: '', price: '', prev: '', ok: false, link: '', photo: '', variant: 0, gen: null, genKey: '' },
+  auto: { name: '', price: '', prev: '', ok: false, link: '', photo: '', variant: 0, gen: null },
   paste: { text: '', vals: null, report: [] } });
 let W = newState();
-const CATS = [['', 'Detectar pelo nome'], ['Eletrônicos', 'Eletrônicos'], ['Roupas', 'Roupas'], ['Acessórios', 'Acessórios'], ['Esportes', 'Esportes'], ['Decoração', 'Decoração'], ['Outros', 'Outros']];
 
-function autoProduct() {
-  const a = W.auto, cur = parsePrice(a.price), prev = parsePrice(a.prev);
-  if (a.name.trim().length < 3 || !(cur > 0)) return null;
-  const pv = prev > 0 ? prev : null;
-  return { id: slugify(a.name) || 'produto', name: a.name.trim(), description: a.desc.trim(), categories: a.cat ? { name: a.cat } : null,
-    current_price: cur, previous_price: pv, previous_price_verified: !!(a.ok && pv && pv > cur) };
-}
 function autoBase() {
-  const a = W.auto, p = autoProduct();
-  if (!p) { a.gen = null; return { ...wzBlank(), link: a.link, photo: a.photo }; }
-  const disc = p.previous_price_verified ? Math.round((1 - p.current_price / p.previous_price) * 100) : 0;
-  const key = [a.name, a.cat, a.desc, a.price, a.prev, a.ok, a.variant].join('\u0001');
-  if (!a.gen || a.genKey !== key) { a.gen = WZG.make(p, a.variant, disc, brl); a.genKey = key; }
+  const a = W.auto, cur = parsePrice(a.price), pv = parsePrice(a.prev);
+  if (a.name.trim().length < 3 || !(cur > 0)) { a.gen = null; return { ...wzBlank(), link: a.link, photo: a.photo }; }
+  const prev = (a.ok && pv > cur) ? pv : null;      // só mostra "De..." se o preço anterior estiver confirmado
+  a.gen = wzGen(a.name, cur, prev, a.variant);
   return { ...a.gen, link: a.link, photo: a.photo };
 }
 function wzVals() {
@@ -395,19 +253,17 @@ function wzBody() {
   const ed = W.mode !== 'auto', auto = W.mode === 'auto', man = W.mode === 'manual', pst = W.mode === 'paste', v = wzVals(), A = W.auto;
   const ro = ed ? '' : 'readonly', canFile = !!(navigator.share && navigator.canShare);
   return `<div class="seg" role="group" aria-label="Modo de preenchimento"><button type="button" data-act="mode" data-m="paste" aria-pressed="${pst}">${ic('send')}<span>Colar mensagem</span></button><button type="button" data-act="mode" data-m="auto" aria-pressed="${auto}">${ic('bolt')}<span>Automático</span></button><button type="button" data-act="mode" data-m="manual" aria-pressed="${man}">${ic('edit')}<span>Manual</span></button></div>
-  <p class="hint">${pst ? 'Escreva ou cole a mensagem do jeito que você quer. O sistema separa título, descrição, preço e link nos campos abaixo, mantendo a sua ordem e as suas palavras. Depois é só ajustar.' : man ? 'Preencha ou edite qualquer campo antes de enviar.' : 'Informe os dados do produto e o texto é gerado automaticamente (título, benefícios, preço e chamada). Quer outra redação? Gere outra versão ou edite no modo Manual.'}</p>
+  <p class="hint">${pst ? 'Escreva ou cole a mensagem do jeito que você quer. O sistema separa título, descrição, preço e link nos campos abaixo, mantendo a sua ordem e as suas palavras. Depois é só ajustar.' : man ? 'Preencha ou edite qualquer campo antes de enviar.' : 'Informe nome e preço e a mensagem é montada a partir dos 20 modelos prontos. Quer outro modelo? Toque em “Gerar outra versão”. Para ajustar o texto, use o modo Manual.'}</p>
   ${pst ? `<div class="an"><div class="genbar"><span class="lbl">Sua mensagem</span><button type="button" class="btn btn-sm" data-act="split">${ic('bolt')} Separar mensagem</button></div><textarea id="wzPaste" data-paste aria-label="Sua mensagem" placeholder="Cole aqui. Ex.:&#10;Tênis Revolution 7&#10;Leve e macio, ideal para corrida.&#10;De R$ 449,90 por R$ 299,90&#10;Compre aqui 👇&#10;https://…">${esc(W.paste.text)}</textarea>${W.paste.report.length ? `<div class="chips">${W.paste.report.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : '<p class="note" style="margin:0">Ao colar, ele separa sozinho. Se você digitar, toque em “Separar mensagem”.</p>'}</div>` : ''}
   ${auto ? `<div class="an"><div class="genbar"><span class="lbl">Dados do produto</span><button type="button" class="btn btn-sm" data-act="regen">↻ Gerar outra versão</button></div>
     <div class="f"><label for="apN">Nome do produto</label><input id="apN" data-ap="name" value="${esc(A.name)}" maxlength="200" placeholder="Ex.: Fone Bluetooth TWS com cancelamento de ruído"></div>
-    <div class="r2"><div class="f"><label for="apC">Categoria</label><select id="apC" data-ap="cat">${CATS.map(([val, lab]) => `<option value="${esc(val)}" ${A.cat === val ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select></div>
-    <div class="f"><label for="apP">Preço atual (R$)</label><input id="apP" data-ap="price" inputmode="decimal" value="${esc(A.price)}" maxlength="14" placeholder="299,90"></div></div>
-    <div class="r2"><div class="f"><label for="apV">Preço anterior (opcional)</label><input id="apV" data-ap="prev" inputmode="decimal" value="${esc(A.prev)}" maxlength="14" placeholder="449,90"></div>
-    <label class="chk" style="align-self:center;margin:0"><input type="checkbox" data-ap="ok" ${A.ok ? 'checked' : ''}> Preço anterior comprovado (mostra o % de desconto)</label></div>
-    <div class="f"><label for="apD">Descrição e características (opcional)</label><textarea id="apD" data-ap="desc" maxlength="3000" placeholder="Cole aqui a descrição do produto: o sistema aproveita os diferenciais (bateria, potência, material…)">${esc(A.desc)}</textarea></div>
+    <div class="r2"><div class="f"><label for="apP">Preço atual (R$)</label><input id="apP" data-ap="price" inputmode="decimal" value="${esc(A.price)}" maxlength="14" placeholder="299,90"></div>
+    <div class="f"><label for="apV">Preço anterior (opcional)</label><input id="apV" data-ap="prev" inputmode="decimal" value="${esc(A.prev)}" maxlength="14" placeholder="449,90"></div></div>
+    <label class="chk"><input type="checkbox" data-ap="ok" ${A.ok ? 'checked' : ''}> Preço anterior confirmado (mostra a linha “De…”)</label>
     <div class="chips" id="wzChips"></div></div>` : ''}
   <div class="cols"><div class="form">
     <div class="f"><label for="wzFt">Título</label><input id="wzFt" data-f="title" value="${esc(v.title)}" maxlength="150" ${ro}></div>
-    <div class="f"><label for="wzFd">Descrição, benefícios e diferenciais</label><textarea id="wzFd" class="big" data-f="desc" maxlength="1500" ${ro}>${esc(v.desc)}</textarea></div>
+    <div class="f"><label for="wzFd">Descrição / abertura</label><textarea id="wzFd" class="big" data-f="desc" maxlength="1500" ${ro}>${esc(v.desc)}</textarea></div>
     <div class="f"><label for="wzFp">Preço e desconto</label><textarea id="wzFp" class="mid" data-f="price" maxlength="300" ${ro}>${esc(v.price)}</textarea></div>
     <div class="f"><label for="wzFc">Chamada para compra</label><input id="wzFc" data-f="cta" value="${esc(v.cta)}" maxlength="150" ${ro}></div>
     <div class="f"><label for="wzFl">Link da oferta</label><input id="wzFl" data-f="link" type="url" inputmode="url" value="${esc(v.link)}" maxlength="800" placeholder="https://…"></div>
@@ -421,7 +277,7 @@ function wzBody() {
 }
 function wzChips() {
   const el = $('#wzChips'); if (!el) return; const c = W.auto.gen?.chips || [];
-  el.innerHTML = c.length ? c.map(x => `<span class="chip">${esc(x)}</span>`).join('') : '<span class="chip dim">Informe o nome e o preço atual para gerar o texto</span>';
+  el.innerHTML = c.length ? c.map(x => `<span class="chip">${esc(x)}</span>`).join('') : '<span class="chip dim">Informe o nome e o preço atual para montar a mensagem</span>';
 }
 function wzPrev() { const el = $('#wzPrev'); if (!el) return; const v = wzVals(), m = wzMsg(v, W.inc), ph = String(v.photo || '').trim();
   el.innerHTML = `${isHttps(ph) ? `<img src="${esc(ph)}" alt="Foto da mensagem" loading="lazy" referrerpolicy="no-referrer">` : ''}<div class="bt">${m ? wzFmt(m) : '<em>A mensagem aparecerá aqui.</em>'}</div>`; }
